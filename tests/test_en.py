@@ -241,7 +241,7 @@ def test_rebalance_names_is_consistent_and_deterministic() -> None:
 def test_self_correction_prompt_leak_is_filtered() -> None:
     leak = STORY_EN.replace(
         "So he drifted to Rowell,",
-        "So he drifted to Millbrook—no, wait, he corrected himself, that name was too generic—to Rowell,",
+        "So he drifted to Millbrook\u2014no, wait, he corrected himself, that name was too generic\u2014to Rowell,",
     )
     assert not next(
         o for o in en.run_rule_filters_en(leak, "短編", GENRES_EN, TITLE_EN) if o.name == "self_correction"

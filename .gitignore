@@ -21,7 +21,7 @@ htmlcov/
 dist/
 build/
 
-# ML artifacts — never commit weights or large data
+# ML artifacts: never commit weights or large data
 checkpoints/
 outputs/
 runs/

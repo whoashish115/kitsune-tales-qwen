@@ -118,7 +118,7 @@ below comes from `reports/data_en/stats.json`.
   the name is in the title. Afterwards the most frequent invented name appears in 7.7 % of training stories ("Jiro"),
   down from 67 % ("Elara") before.
 - **Prompt-leak filter.** The avoid-names instruction occasionally leaked into gen2's prose as an in-story
-  self-correction ("the village of Millbrook—no, wait, he corrected himself…"). 46 such records are dropped by the
+  self-correction ("the village of Millbrook, no, wait, he corrected himself…"). 46 such records are dropped by the
   `self_correction` filter.
 - **Known residual habits:** about 8 % of short stories and 17 % of synopses quote the full title verbatim, and a
   Western-fantasy default register is common despite the Japanese light-novel framing.

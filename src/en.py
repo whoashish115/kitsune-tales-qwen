@@ -435,7 +435,7 @@ def parse_titles_en(text: str) -> list[str]:
             12 <= len(t) <= 110
             and not t.endswith(":")
             and "title" not in t.lower()
-            and re.fullmatch(r"[A-Za-z0-9 ,.'’:;!?&()\-—]+", t)
+            and re.fullmatch(r"[A-Za-z0-9 ,.'’:;!?&()\-\u2014]+", t)
         ):
             out.append(t)
     return list(dict.fromkeys(out))
@@ -862,9 +862,9 @@ _META_EN = re.compile(
     re.I,
 )
 # Prompt leak seen in gen2 after the "do not use these names" instruction: the narrator writes a name, then
-# "corrects" it in-story ("the village of Millbrook—no, wait, he corrected himself, that sounded too generic").
+# "corrects" it in-story (the village of Millbrook, a dash, then "no, wait, he corrected himself, that sounded too generic").
 _SELF_CORRECTION_EN = re.compile(
-    r"[—–-]\s*no\b[^.!?\n]{0,30}(?:corrected|I mean|wait)"
+    r"[\u2014\u2013-]\s*no\b[^.!?\n]{0,30}(?:corrected|I mean|wait)"
     r"|corrected (?:him|her|my|them)sel(?:f|ves)[^.!?\n]{0,80}(?:name|called)"
     r"|shouldn['’]t (?:use|think of) (?:those |these )?(?:generic )?names|(?:avoid|not use) (?:the )?names?\b|overused",
     re.I,

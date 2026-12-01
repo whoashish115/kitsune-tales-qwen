@@ -100,7 +100,7 @@ def parse_user_prompt(text: str) -> StoryRequest:
 
 
 def build_messages(user_prompt: str, response: str | None = None, system: str = SYSTEM_PROMPT) -> list[dict]:
-    """Chat messages in the OpenAI/HF format. ``response`` is appended as the assistant turn if given."""
+    """Chat messages in the role/content chat format. ``response`` is appended as the assistant turn if given."""
     msgs = [{"role": "system", "content": system}, {"role": "user", "content": user_prompt}]
     if response is not None:
         msgs.append({"role": "assistant", "content": response})
