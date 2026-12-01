@@ -3,6 +3,7 @@
     python -m kitsune.hub stage          # write the local mirror of every Hub repo (cards, figures, logo, local files)
     python -m kitsune.hub sync           # create the repos (private) and upload each local mirror
     python -m kitsune.hub collection     # create or update the private collection
+    python -m kitsune.hub cards          # refresh only the cards, figures and logo in the mirror and on the Hub
 
 Local mirror (``$KITSUNE_RELEASE``, default ``../kitsune-tales-qwen-site``):
 
@@ -46,8 +47,11 @@ REPOS = {
     "space": versions.HF_SPACE_REPO,
 }
 KIND = {"data-jp": "dataset", "data-en": "dataset", "space": "space"}
-FIGS_MODEL = ["eval_metrics", "eval_lengths", "judge_preference", "safety", "sft_loss", "dpo_training"]
-FIGS_DATA = ["data_funnel", "data_rejections"]
+# Cards stay short: the simple figures only; every table and detailed figure is in REPORT.md.
+FIGS_MODEL = ["headline", "judge_summary", "safety"]
+FIGS_DATA = ["data_funnel"]
+# Sections of docs/MODEL_CARD*.md that the Hub card keeps, in order.
+CARD_SECTIONS = ["Prompt format", "Results", "Intended use", "Limitations", "License chain"]
 
 
 def _load(p: Path) -> dict:
@@ -85,14 +89,10 @@ def _split_front(md: str) -> tuple[str, str]:
 
 def _figures(names: list[str]) -> str:
     captions = {
-        "eval_metrics": "Automatic metrics with 95 % bootstrap CIs for every evaluated system.",
-        "eval_lengths": "Output length against the requested range (shaded), all test generations.",
-        "judge_preference": "Pairwise judge: net preference on full outputs (grey) and equal-length openings (blue).",
-        "safety": "Held-out disallowed requests: refusals, safe redirects and violations.",
-        "sft_loss": "SFT training and validation loss.",
-        "dpo_training": "DPO loss, held-out preference accuracy and reward margin.",
-        "data_funnel": "Synthetic data funnel.",
-        "data_rejections": "The ten most frequent rejection reasons.",
+        "headline": "Released models against the base model on length, format and disallowed requests.",
+        "judge_summary": "Pairwise judge, released vs base, with 95 % CIs: full outputs and equal-length openings.",
+        "safety": "Held-out disallowed requests: refused, rewritten as safe fantasy, or carried out.",
+        "data_funnel": "From generations to training examples.",
     }
     return "\n".join(f"![{captions[n]}](figures/{n}.png)\n*{captions[n]}*\n" for n in names)
 
@@ -100,11 +100,22 @@ def _figures(names: list[str]) -> str:
 # ---------------------------------------------------------------------------------------------------------- models
 
 
+def _sections(body: str) -> dict[str, str]:
+    """Level-2 sections of a markdown body by title (the injected '## Automatic metrics' tables count as their own)."""
+    out: dict[str, str] = {}
+    title = ""
+    for line in body.splitlines():
+        if line.startswith("## "):
+            title = line[3:].strip()
+            out[title] = ""
+        elif title:
+            out[title] += line + "\n"
+    return out
+
+
 def merged_card(lang: str) -> str:
     src = Path("docs/MODEL_CARD.md" if lang == "ja" else "docs/MODEL_CARD_EN.md").read_text(encoding="utf-8")
     front, body = _split_front(src)
-    lines = body.splitlines()
-    body = "\n".join(line for line in lines if not line.startswith("[GitHub]("))
     head = _header(
         REPOS["jp" if lang == "ja" else "en"].split("/")[1],
         "Original fantasy light-novel fiction in Japanese. LoRA SFT of Gemma 4 E4B, merged to bf16."
@@ -112,11 +123,18 @@ def merged_card(lang: str) -> str:
         else "Original fantasy fiction in English with Japanese anime and light-novel themes. LoRA SFT + DPO of Gemma 4 E4B, merged to bf16.",
         lang,
     )
-    body = body.split("\n", 1)[1] if body.startswith("# ") else body
-    figs = "\n## Figures\n\n" + _figures(FIGS_MODEL)
-    marker = "## Intended use"
-    body = body.replace(marker, figs + "\n" + marker, 1) if marker in body else body + figs
-    return f"{front}\n\n{head}\n{body}"
+    sec = _sections(body)
+    parts = []
+    for name in CARD_SECTIONS:
+        if name not in sec:
+            continue
+        parts.append(f"## {name}\n\n{sec[name].strip()}\n")
+        if name == "Results":
+            parts.append(
+                _figures(FIGS_MODEL)
+                + f"\nEvery system, interval and table: [REPORT.md]({GITHUB}/blob/main/REPORT.md) · charts: [site]({SITE}).\n"
+            )
+    return f"{front}\n\n{head}\n" + "\n".join(parts)
 
 
 def lora_card(lang: str) -> str:
@@ -172,11 +190,7 @@ tok = AutoTokenizer.from_pretrained("{REPOS[k + "-lora"]}")
 ```
 
 Use the system prompt and request format from the [merged model card]({HF}/{REPOS[k]}); the evaluation used temperature 0.8,
-top-p 0.95, top-k 50 and repetition penalty 1.05.
-
-## Figures
-
-{_figures(["sft_loss", "dpo_training"] if lang == "en" else ["sft_loss"])}
+top-p 0.95, top-k 50 and repetition penalty 1.05. Training curves for every run are on the [site]({SITE}#training).
 """
 
 
@@ -303,9 +317,7 @@ One JSON object per line: `prompt` (the user request: genres, title, format, and
 {extra}
 ## Filtering
 
-![Data funnel](figures/data_funnel.png)
-
-![Rejection reasons](figures/data_rejections.png)
+![From generations to training examples](figures/data_funnel.png)
 
 ## Intended use
 
@@ -347,22 +359,12 @@ LOCAL_FILES = {
 
 
 def stage() -> None:
-    cards = {
-        "jp": merged_card("ja"),
-        "en": merged_card("en"),
-        "jp-lora": lora_card("ja"),
-        "en-lora": lora_card("en"),
-        "jp-gguf": gguf_card("ja"),
-        "en-gguf": gguf_card("en"),
-        "data-jp": dataset_card("ja"),
-        "data-en": dataset_card("en"),
-    }
-    for key, card in cards.items():
+    for key, card in _cards().items():
         d = local_dir(key)
         (d / "figures").mkdir(parents=True, exist_ok=True)
         (d / "README.md").write_text(card, encoding="utf-8", newline="\n")
         shutil.copy("assets/logo.png", d / "logo.png")
-        for f in FIGS_DATA if key.startswith("data") else FIGS_MODEL:
+        for f in FIGS_DATA if key.startswith("data") else FIGS_MODEL if key in ("jp", "en") else []:
             shutil.copy(R / "figures" / f"{f}.png", d / "figures" / f"{f}.png")
         src, names = LOCAL_FILES.get(key, ("", []))
         for n in names:
@@ -372,6 +374,49 @@ def stage() -> None:
     subprocess.run([sys.executable, "demo/build_hf_space.py", "--out", str(space)], check=True)
     items = [{"repo": REPOS[k], "type": KIND.get(k, "model"), "local": str(local_dir(k))} for k in REPOS]
     (RELEASE / "huggingface" / "repos.json").write_text(json.dumps(items, indent=1), encoding="utf-8")
+
+
+def _cards() -> dict[str, str]:
+    return {
+        "jp": merged_card("ja"),
+        "en": merged_card("en"),
+        "jp-lora": lora_card("ja"),
+        "en-lora": lora_card("en"),
+        "jp-gguf": gguf_card("ja"),
+        "en-gguf": gguf_card("en"),
+        "data-jp": dataset_card("ja"),
+        "data-en": dataset_card("en"),
+    }
+
+
+def stage_cards() -> None:
+    """Write README.md, logo and the card figures into each local mirror; weights and data files are left alone."""
+    for key, card in _cards().items():
+        d = local_dir(key)
+        shutil.rmtree(d / "figures", ignore_errors=True)
+        (d / "figures").mkdir(parents=True, exist_ok=True)
+        (d / "README.md").write_text(card, encoding="utf-8", newline="\n")
+        shutil.copy("assets/logo.png", d / "logo.png")
+        figs = FIGS_DATA if key.startswith("data") else FIGS_MODEL if key in ("jp", "en") else []
+        for f in figs:
+            shutil.copy(R / "figures" / f"{f}.png", d / "figures" / f"{f}.png")
+        print("staged card", d)
+
+
+def cards() -> None:
+    """Stage the cards, then upload only README.md, logo.png and figures/ to each repo (old figures are removed)."""
+    stage_cards()
+    api = _api()
+    for key in _cards():
+        api.upload_folder(
+            repo_id=REPOS[key],
+            repo_type=KIND.get(key, "model"),
+            folder_path=str(local_dir(key)),
+            allow_patterns=["README.md", "logo.png", "figures/*"],
+            delete_patterns=["figures/*"],
+            commit_message="docs: shorter card with the new figures",
+        )
+        print("card uploaded", REPOS[key])
 
 
 def _api():
@@ -442,9 +487,11 @@ def collection() -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["stage", "sync", "upload-space", "collection"])
+    ap.add_argument("cmd", choices=["stage", "sync", "upload-space", "collection", "cards"])
     a = ap.parse_args()
-    {"stage": stage, "sync": sync, "upload-space": upload_space, "collection": collection}[a.cmd]()
+    {"stage": stage, "sync": sync, "upload-space": upload_space, "collection": collection, "cards": cards}[
+        a.cmd
+    ]()
 
 
 if __name__ == "__main__":
