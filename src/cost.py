@@ -124,6 +124,16 @@ LAST_BILLED: float | None = None  # billed spend seen by the most recent open_jo
 PROJECT_APP_NAMES = ("kitsune", "kitsune-models", "kitsune-data")
 
 
+# The project closed on 2026-09-30; these are the provider's final billed totals per account, so the README and
+# the site export no longer depend on a live billing call (which also drifts as months roll over).
+FINAL_BILLED_USD = {"kitsune30": 28.28535206, "kitsune12": 13.05903222}
+
+
+def final_billed_usd(account: str) -> float | None:
+    """The closed project's billed total for ``account``; falls back to the live report for any other account."""
+    return FINAL_BILLED_USD[account] if account in FINAL_BILLED_USD else billed_usd(account)
+
+
 def billed_usd(account: str | None = None) -> float | None:
     """This project's spend on ``account`` according to the provider's billing report (CSV).
 

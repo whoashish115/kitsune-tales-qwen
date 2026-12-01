@@ -39,7 +39,7 @@ def budget_block() -> str:
     for acct, cap in cost.ACCOUNT_CAPS_USD.items():
         if acct not in ("kitsune30", "kitsune12"):
             continue
-        billed = cost.billed_usd(acct)
+        billed = cost.final_billed_usd(acct)
         if billed is None:
             billed = cost.spent(cost.read_ledger(), acct)
             src = "ledger (billing unavailable)"

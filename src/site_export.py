@@ -178,14 +178,14 @@ def _budget() -> dict:
         json.loads(x) for x in (R / "cost_ledger.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()
     ]
     names = {"2": "Setup & bake-off", "infra": "Weight downloads", "3": "Synthetic data", "4": "Pilot & ablations",
-             "5": "Main SFT", "5b": "DPO", "6": "Evaluation", "7": "Merge & GGUF"}  # fmt: skip
+             "5": "Main SFT", "5b": "DPO", "6": "Evaluation", "7": "Merge & GGUF", "8": "Hub upload"}  # fmt: skip
     phase: dict[str, float] = {}
     for r in rows:
         if r["account"] in ("kitsune30", "kitsune12"):
             phase[names.get(r["phase"], r["phase"])] = phase.get(names.get(r["phase"], r["phase"]), 0) + (
                 r.get("actual_usd") or 0
             )
-    billed = {a: cost.billed_usd(a) for a in ("kitsune30", "kitsune12")}
+    billed = {a: cost.final_billed_usd(a) for a in ("kitsune30", "kitsune12")}
     return {
         "accounts": [
             {
@@ -282,8 +282,8 @@ def _links() -> dict:
     }  # fmt: skip
 
 
-# The site shows the headline figures only; the full set lives in README.md and REPORT.md.
-SITE_FIGURES = ("data_funnel", "judge_preference", "safety")
+# The site draws its charts natively from kitsune.json; it only needs one picture, for link previews.
+SITE_FIGURES = ("headline",)
 
 
 def sync_site(site: Path) -> None:
@@ -381,7 +381,8 @@ def main() -> None:
         "samples": _samples(),
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1, default=float), encoding="utf-8")
+    text = json.dumps(data, ensure_ascii=False, indent=1, default=float)
+    OUT.write_text(text, encoding="utf-8", newline="\n")
     print(f"wrote {OUT} ({OUT.stat().st_size / 1024:.0f} KB)")
     if args.site:
         sync_site(args.site)
