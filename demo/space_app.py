@@ -257,102 +257,102 @@ def explore_show(lang: str, pid: str) -> tuple[str, str, str, str, str, str, str
 
 # --------------------------------------------------------------------------------------------- UI
 
-# Cool slate-grey neutrals with the logo violet (#5848f8) reserved for the primary action and focus.
+# Green-grey neutrals with the logo emerald (#0b7a62) reserved for the primary action and focus, as on the site.
 # Light and dark values mirror each other.
 NEUTRAL = gr.themes.Color(
-    c50="#f8fafc",
-    c100="#f1f5f9",
-    c200="#e2e8f0",
-    c300="#cbd5e1",
-    c400="#94a3b8",
-    c500="#64748b",
-    c600="#475569",
-    c700="#334155",
-    c800="#1e293b",
-    c900="#0f172a",
-    c950="#020617",
+    c50="#f6faf8",
+    c100="#ebf4f0",
+    c200="#d6e5df",
+    c300="#b9cfc6",
+    c400="#8aa39b",
+    c500="#577069",
+    c600="#3f5751",
+    c700="#2e4841",
+    c800="#122822",
+    c900="#0b1c18",
+    c950="#06120f",
 )
 PRIMARY = gr.themes.Color(
-    c50="#f1f0ff",
-    c100="#e6e3ff",
-    c200="#cdc8ff",
-    c300="#aaa2fb",
-    c400="#8478f5",
-    c500="#5848f8",
-    c600="#4a3aea",
-    c700="#3e2fcf",
-    c800="#2d2677",
-    c900="#241f5c",
-    c950="#1d1170",
+    c50="#e9f7f1",
+    c100="#d3f0e4",
+    c200="#a8e2cb",
+    c300="#6fcfaa",
+    c400="#34b88a",
+    c500="#0b7a62",
+    c600="#096a55",
+    c700="#075a48",
+    c800="#0e3a2e",
+    c900="#0b2f25",
+    c950="#06231b",
 )
 THEME = gr.themes.Base(
     primary_hue=PRIMARY,
     secondary_hue=PRIMARY,
     neutral_hue=NEUTRAL,
-    font=[gr.themes.GoogleFont("Roboto"), gr.themes.GoogleFont("Noto Sans JP"), "system-ui", "sans-serif"],
+    font=[gr.themes.GoogleFont("Inter"), gr.themes.GoogleFont("Noto Sans JP"), "system-ui", "sans-serif"],
     font_mono=[gr.themes.GoogleFont("Roboto Mono"), "ui-monospace", "monospace"],
     radius_size="lg",
 ).set(
-    body_background_fill="#f8fafc",
-    body_background_fill_dark="#020617",
+    body_background_fill="#f6faf8",
+    body_background_fill_dark="#06120f",
     background_fill_primary="#ffffff",
-    background_fill_primary_dark="#0f172a",
-    background_fill_secondary="#f1f5f9",
-    background_fill_secondary_dark="#1e293b",
+    background_fill_primary_dark="#0b1c18",
+    background_fill_secondary="#ebf4f0",
+    background_fill_secondary_dark="#122822",
     block_background_fill="#ffffff",
-    block_background_fill_dark="#0f172a",
-    block_border_color="#e2e8f0",
-    block_border_color_dark="#1e293b",
-    border_color_primary="#e2e8f0",
-    border_color_primary_dark="#1e293b",
+    block_background_fill_dark="#0b1c18",
+    block_border_color="#d6e5df",
+    block_border_color_dark="#122822",
+    border_color_primary="#d6e5df",
+    border_color_primary_dark="#122822",
     input_background_fill="#ffffff",
-    input_background_fill_dark="#0f172a",
-    input_border_color="#cbd5e1",
-    input_border_color_dark="#475569",
+    input_background_fill_dark="#0b1c18",
+    input_border_color="#b9cfc6",
+    input_border_color_dark="#3f5751",
     input_border_width="1px",
     input_border_width_dark="1px",
-    input_border_color_focus="#5848f8",
-    input_border_color_focus_dark="#8478f5",
-    input_shadow_focus="0 0 0 1px #5848f8",
-    input_shadow_focus_dark="0 0 0 1px #8478f5",
+    input_border_color_focus="#0b7a62",
+    input_border_color_focus_dark="#34b88a",
+    input_shadow_focus="0 0 0 1px #0b7a62",
+    input_shadow_focus_dark="0 0 0 1px #34b88a",
     block_border_width="1px",
     block_border_width_dark="1px",
-    color_accent="#5848f8",
-    color_accent_soft="#e0e7ff",
-    color_accent_soft_dark="#2d2677",
+    color_accent="#0b7a62",
+    color_accent_soft="#e1f2eb",
+    color_accent_soft_dark="#0e3a2e",
     checkbox_label_background_fill="transparent",
     checkbox_label_background_fill_dark="transparent",
-    checkbox_label_background_fill_selected="#e0e7ff",
-    checkbox_label_background_fill_selected_dark="#2d2677",
-    checkbox_label_text_color_selected="#1d1170",
-    checkbox_label_text_color_selected_dark="#e4e0ff",
-    checkbox_background_color_selected="#5848f8",
-    checkbox_background_color_selected_dark="#6a5cff",
-    button_primary_background_fill="#5848f8",
-    button_primary_background_fill_dark="#5848f8",
-    button_primary_background_fill_hover="#4637e0",
-    button_primary_background_fill_hover_dark="#6a5cff",
+    checkbox_label_background_fill_selected="#e1f2eb",
+    checkbox_label_background_fill_selected_dark="#0e3a2e",
+    checkbox_label_text_color_selected="#06231b",
+    checkbox_label_text_color_selected_dark="#d3f0e4",
+    checkbox_background_color_selected="#0b7a62",
+    checkbox_background_color_selected_dark="#12936f",
+    button_primary_background_fill="#0b7a62",
+    button_primary_background_fill_dark="#0b7a62",
+    button_primary_background_fill_hover="#096a55",
+    button_primary_background_fill_hover_dark="#12936f",
     button_primary_text_color="#ffffff",
     button_primary_text_color_dark="#ffffff",
     button_secondary_background_fill="transparent",
     button_secondary_background_fill_dark="transparent",
-    button_secondary_background_fill_hover="#f1f5f9",
-    button_secondary_background_fill_hover_dark="#1e293b",
-    button_secondary_border_color="#cbd5e1",
-    button_secondary_border_color_dark="#475569",
-    button_secondary_text_color="#4a3aea",
-    button_secondary_text_color_dark="#cdc8ff",
-    slider_color="#5848f8",
-    slider_color_dark="#8478f5",
-    block_label_background_fill="#f1f5f9",
-    block_label_background_fill_dark="#1e293b",
+    button_secondary_background_fill_hover="#ebf4f0",
+    button_secondary_background_fill_hover_dark="#122822",
+    button_secondary_border_color="#b9cfc6",
+    button_secondary_border_color_dark="#3f5751",
+    button_secondary_text_color="#096a55",
+    button_secondary_text_color_dark="#a8e2cb",
+    slider_color="#0b7a62",
+    slider_color_dark="#34b88a",
+    block_label_background_fill="#ebf4f0",
+    block_label_background_fill_dark="#122822",
 )
 
 CSS = """
 .gradio-container{max-width:1280px!important}
 #brand img{border-radius:0}
-#side{background:#f1f5f9}
-.dark #side{background:#0f172a}
+#side{background:#ebf4f0}
+.dark #side{background:#0b1c18}
 .story textarea{font-size:15px!important;line-height:1.9!important}
 .gradio-container .wrap:has(input){border-color:var(--input-border-color)!important}
 footer{display:none!important}
@@ -361,7 +361,7 @@ footer{display:none!important}
 
 def build() -> gr.Blocks:
     lang0 = "jp"
-    with gr.Blocks(title="Kitsune Tales Playground") as demo:
+    with gr.Blocks(title="Kitsune Tales") as demo:
         lang = gr.State(lang0)
         with gr.Sidebar(open=True, width=300, elem_id="side"):
             gr.Image(
@@ -373,7 +373,7 @@ def build() -> gr.Blocks:
                 interactive=False,
             )
             gr.Markdown(
-                "## Kitsune Tales\nPlayground for two Gemma 4 E4B fine-tunes that write original fantasy light-novel fiction."
+                "## Kitsune Tales\nTwo Gemma 4 E4B fine-tunes that write original fantasy light-novel fiction in Japanese and English."
             )
             model = gr.Radio(
                 [

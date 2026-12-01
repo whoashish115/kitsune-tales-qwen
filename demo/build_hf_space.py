@@ -1,6 +1,6 @@
 """Build the Hugging Face Space (Gradio on ZeroGPU) for both released models.
 
-    python demo/build_hf_space.py [--out ../kitsune-release/huggingface/spaces/kitsune-tales]
+    python demo/build_hf_space.py [--out ../kitsune-tales-qwen-site/huggingface/spaces/Kitsune-Tales]
 
 The Space runs the bf16 merged models with transformers; every request borrows a ZeroGPU slice for its generation.
 It also links the free Colab notebook (notebooks/playground.ipynb), which runs the 4-bit GGUF playground.
@@ -38,16 +38,16 @@ PKG_FILES = [
 ]
 
 README = f"""---
-title: Kitsune Tales Playground
-emoji: 🦊
-colorFrom: indigo
-colorTo: indigo
+title: Kitsune Tales
+emoji: 🐉
+colorFrom: green
+colorTo: green
 sdk: gradio
 sdk_version: 6.28.0
 app_file: app.py
 suggested_hardware: zero-a10g
 license: apache-2.0
-short_description: Japanese and English fantasy light-novel LLM playground
+short_description: Japanese and English fantasy light-novel models
 tags:
   - creative-writing
   - light-novel
@@ -63,12 +63,12 @@ datasets:
   - {versions.HF_DATASET_REPO_EN}
 ---
 
-# Kitsune Tales Playground
+# Kitsune Tales
 
 Write with [`{versions.MODEL_SLUG}`]({HF}/{versions.HF_MODEL_REPO}) (Japanese) and
 [`{versions.MODEL_SLUG_EN}`]({HF}/{versions.HF_MODEL_REPO_EN}) (English with Japanese anime themes): genres, title,
 format, passage and every sampling setting, streamed on ZeroGPU. Explore all 270 held-out outputs per language next to
-the base model's. The same playground also runs in the free [Colab notebook]({COLAB}).
+the base model's. The same app also runs in the free [Colab notebook]({COLAB}).
 
 [Site]({SITE}) · [Report]({GITHUB}/blob/main/REPORT.md) · [GitHub]({GITHUB})
 """
@@ -158,7 +158,7 @@ def main() -> None:
     ap.add_argument(
         "--out",
         type=Path,
-        default=ROOT.parent / "kitsune-release" / "huggingface" / "spaces" / "kitsune-tales",
+        default=ROOT.parent / "kitsune-tales-qwen-site" / "huggingface" / "spaces" / "Kitsune-Tales",
     )
     a = ap.parse_args()
     if a.out.exists():
