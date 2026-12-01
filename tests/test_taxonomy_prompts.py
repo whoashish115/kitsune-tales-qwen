@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import pytest
-
 from kitsune.prompts import (
     SYSTEM_PROMPT,
     StoryRequest,

@@ -6,7 +6,6 @@ import random
 from pathlib import Path
 
 import pytest
-
 from kitsune.eval.judge import CORRUPTIONS, combine, corrupt, parse_verdict
 from kitsune.eval.judge_plan import comparison_jobs, validation_jobs
 from kitsune.eval.leakage import NgramIndex

@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import pytest
-
 from kitsune.data.filters import (
     f_fantasy_rule,
     f_japanese_purity,

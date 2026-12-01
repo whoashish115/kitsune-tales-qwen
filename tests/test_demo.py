@@ -6,7 +6,6 @@ import importlib.util
 from pathlib import Path
 
 import pytest
-
 from kitsune.data.policy import is_refusal
 from kitsune.prompts import StoryRequest, build_user_prompt, render_prompt
 from kitsune.versions import BASE_MODEL, BASE_REVISION

@@ -8,7 +8,6 @@ correct if the base is ever changed again (D-001a).
 from __future__ import annotations
 
 import pytest
-
 from kitsune.prompts import (
     StoryRequest,
     build_user_prompt,
