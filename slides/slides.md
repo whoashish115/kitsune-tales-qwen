@@ -263,7 +263,7 @@ layout: two-cols
 ::right::
 
 <div class="pl-6 pt-16">
-<img src="../reports/figures/judge_preference.png" class="fig" alt="Judge net preference with confidence intervals" />
+<img src="../reports/figures/judge_summary.png" class="fig" alt="Judge net preference of the released models against the base, with confidence intervals" />
 <p class="cap">Net preference with 95 % CIs. Grey: full outputs; diamonds: equal-length openings.</p>
 </div>
 

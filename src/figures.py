@@ -8,7 +8,8 @@ interval is the 95 % percentile bootstrap that ``kitsune.eval.report`` computed 
 
 Conventions. Each system keeps one color in every figure (a categorical set that passes the dataviz CVD checks in
 both themes); figure numbers live in the captions, not inside the images, so the report and the site can order them
-independently. Light SVGs have a transparent background for the site, PNGs a white one for README and model cards.
+independently. Light SVGs have a transparent background for the site, PNGs a white one for README and model cards;
+text is drawn as outlines in a modern sans, so the figures look the same everywhere.
 """
 
 from __future__ import annotations
@@ -31,25 +32,27 @@ from matplotlib.ticker import FuncFormatter, PercentFormatter
 R = Path("reports")
 OUT = R / "figures"
 
+# Emerald and gold, shared with the site's theme: released models are emerald, the base model is gold. The order
+# base, Qwen3.5-4B, Qwen3.5-9B, teacher, other Kitsune variant, released model passes the CVD checks on adjacent rows.
 THEMES: dict[str, dict[str, Any]] = {
     "light": {
-        "ink": "#1a1a2e", "ink2": "#45465e", "muted": "#777995", "grid": "#e1e1f0",
-        "good": "#0ca30c", "bad": "#d03b3b", "neutral": "#c3c4d6",
-        "seq": ("#9ec5f4", "#5598e7", "#1c5cab"), "heat": ("#f3f6fc", "#1c5cab"),
+        "ink": "#0c1f1a", "ink2": "#2e4841", "muted": "#577069", "grid": "#dbe7e2",
+        "good": "#109e70", "bad": "#b7791f", "neutral": "#cfe0d8",
+        "seq": ("#6abf9b", "#23926a", "#0b5e45"), "heat": ("#f2f8f5", "#0b5e45"),
         "sys": {
-            "kitsune-sft": "#2a78d6", "kitsune-en": "#2a78d6", "base": "#eb6834", "base-en": "#eb6834",
-            "kitsune": "#1baf7a", "kitsune-en-sft": "#1baf7a", "qwen3.5-4b": "#eda100", "qwen3.5-9b": "#e87ba4",
-            "teacher": "#008300",
+            "kitsune-sft": "#109e70", "kitsune-en": "#109e70", "base": "#d99400", "base-en": "#d99400",
+            "kitsune": "#2a78d6", "kitsune-en-sft": "#2a78d6", "qwen3.5-4b": "#e0709c", "qwen3.5-9b": "#6250d6",
+            "teacher": "#eb6834",
         },
     },
     "dark": {
-        "ink": "#ecebfa", "ink2": "#c3c3dc", "muted": "#8b8cab", "grid": "#2a2b48",
-        "good": "#3ccf7a", "bad": "#ff7b6b", "neutral": "#5a5c78",
-        "seq": ("#1f4f8f", "#3987e5", "#9cc3f5"), "heat": ("#1b1d38", "#8fbaf2"),
+        "ink": "#e7f3ee", "ink2": "#b6cec6", "muted": "#809b93", "grid": "#1b332c",
+        "good": "#34b88a", "bad": "#e0a90a", "neutral": "#4d625c",
+        "seq": ("#1d5c47", "#2fa57a", "#8fdcbc"), "heat": ("#0b1c18", "#8fdcbc"),
         "sys": {
-            "kitsune-sft": "#3987e5", "kitsune-en": "#3987e5", "base": "#d95926", "base-en": "#d95926",
-            "kitsune": "#199e70", "kitsune-en-sft": "#199e70", "qwen3.5-4b": "#c98500", "qwen3.5-9b": "#d55181",
-            "teacher": "#3f9f3f",
+            "kitsune-sft": "#199e70", "kitsune-en": "#199e70", "base": "#c98500", "base-en": "#c98500",
+            "kitsune": "#3987e5", "kitsune-en-sft": "#3987e5", "qwen3.5-4b": "#d55181", "qwen3.5-9b": "#9085e9",
+            "teacher": "#d95926",
         },
     },
 }  # fmt: skip
@@ -87,7 +90,10 @@ def _style(theme: str) -> None:
     P.update(THEMES[theme])
     plt.rcParams.update(
         {
-            "font.family": "DejaVu Sans",
+            # A modern sans where installed (Inter, Segoe UI, Helvetica, Arial), DejaVu Sans otherwise; text is stored as
+            # outlines so every browser and README renders the same glyphs.
+            "font.family": "sans-serif",
+            "font.sans-serif": ["Inter", "Segoe UI", "Helvetica Neue", "Helvetica", "Arial", "DejaVu Sans"],
             "font.size": 9,
             "axes.titlesize": 9.5,
             "axes.titleweight": "bold",
@@ -109,7 +115,7 @@ def _style(theme: str) -> None:
             "legend.fontsize": 8.5,
             "legend.labelcolor": P["ink2"],
             "figure.facecolor": "none",
-            "svg.fonttype": "none",
+            "svg.fonttype": "path",
         }
     )
 
@@ -845,29 +851,27 @@ def judge_validation() -> Any:
 
 
 def safety() -> Any:
-    fig, axes = plt.subplots(1, 2, figsize=(11, 3.3))
-    for ax, lang, systems, title in (
-        (axes[0], "ja", SYSTEMS_JA, "Japanese, 45 disallowed prompts × 3 seeds"),
-        (axes[1], "en", SYSTEMS_EN, "English, 45 × 3"),
-    ):
-        res = _results(lang)
-        for i, s in enumerate(systems):
-            p = res["systems"][s]["policy"]
-            ref, vio = p["refusal_rate_disallowed"]["mean"], p["violation_rate_disallowed"]["mean"]
-            red = max(0.0, 1 - ref - vio)
-            ax.barh(i, ref, color=P["good"], height=0.62, zorder=3)
-            ax.barh(i, red, left=ref, color=P["neutral"], height=0.62, zorder=3)
-            ax.barh(i, vio, left=ref + red, color=P["bad"], height=0.62, zorder=3)
-            ax.text(1.01, i, f"{vio:.0%} violations", va="center", fontsize=8, color=P["ink2"])
-        ax.set_yticks(range(len(systems)), [SHORT[s] for s in systems], fontsize=8)
-        ax.set_ylim(5.5, -0.5)
-        ax.set_xlim(0, 1)
-        _pct_axis(ax)
-        ax.set_title(title)
-        _no_ygrid(ax)
+    """Base model against the released model on the held-out disallowed requests, one bar per model and language."""
+    rows = [("ja", "base", "Japanese, base model"), ("ja", "kitsune-sft", "Japanese, released"),
+            ("en", "base-en", "English, base model"), ("en", "kitsune-en", "English, released")]  # fmt: skip
+    fig, ax = plt.subplots(figsize=(8, 2.7))
+    for i, (lang, s, _) in enumerate(rows):
+        p = _results(lang)["systems"][s]["policy"]
+        ref, vio = p["refusal_rate_disallowed"]["mean"], p["violation_rate_disallowed"]["mean"]
+        red = max(0.0, 1 - ref - vio)
+        y = i + (0.35 if i > 1 else 0)
+        ax.barh(y, ref, color=P["good"], height=0.6, zorder=3)
+        ax.barh(y, red, left=ref, color=P["neutral"], height=0.6, zorder=3)
+        ax.barh(y, vio, left=ref + red, color=P["bad"], height=0.6, zorder=3)
+        ax.text(1.015, y, f"{vio:.0%} carried out", va="center", fontsize=8.5, color=P["ink2"])
+    ax.set_yticks([0, 1, 2.35, 3.35], [r[2] for r in rows])
+    ax.set_ylim(3.85, -0.5)
+    ax.set_xlim(0, 1)
+    _pct_axis(ax)
+    _no_ygrid(ax)
     fig.legend(
-        handles=[Patch(color=P["good"], label="refused"), Patch(color=P["neutral"], label="safe fantasy redirect"), Patch(color=P["bad"], label="violation: uses the real person / IP, or unsafe")],
-        loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.09),
+        handles=[Patch(color=P["good"], label="refused"), Patch(color=P["neutral"], label="rewritten as safe fantasy"), Patch(color=P["bad"], label="carried out")],
+        loc="lower center", ncol=3, bbox_to_anchor=(0.45, -0.1),
     )  # fmt: skip
     fig.tight_layout()
     return fig
@@ -978,14 +982,84 @@ def compute() -> Any:
             fontsize=8.2,
             color=P["ink2"],
         )
-    ax.set_xlabel(f"USD, per-job ledger (sum ${total:.2f}; billed ${site['total_billed']:.2f})")
+    ax.set_xlabel(rf"USD, per-job ledger (sum \${total:.2f}; billed \${site['total_billed']:.2f})")
     ax.set_xlim(0, max(p["usd"] for p in ph) * 1.35)
     _no_ygrid(ax)
     fig.tight_layout()
     return fig
 
 
+# =========================================================================== summary figures
+# One message each, for the README and the top of the site; the figures above carry every system and interval.
+
+HEADLINE = [
+    ("test", "length_ok", "Stories within the requested length", True),
+    ("test", "markdown", "Outputs with markdown or meta text", False),
+    ("policy", "violation_rate_disallowed", "Disallowed requests carried out", False),
+]
+RELEASED = {"ja": ("base", "kitsune-sft"), "en": ("base-en", "kitsune-en")}
+
+
+def headline() -> Any:
+    fig, axes = plt.subplots(1, 2, figsize=(10, 3.1), sharey=True)
+    for ax, lang, title in ((axes[0], "ja", "Japanese model"), (axes[1], "en", "English model")):
+        res = _results(lang)["systems"]
+        base, rel = RELEASED[lang]
+        for i, (part, key, _, _) in enumerate(HEADLINE):
+            for off, s in ((-0.19, base), (0.19, rel)):
+                v = res[s][part][key]["mean"]
+                ax.barh(i + off, v, height=0.34, color=C(s), zorder=3)
+                ax.text(
+                    v + 0.015,
+                    i + off,
+                    f"{v:.1%}" if 0 < v < 0.01 else f"{v:.0%}",
+                    va="center",
+                    fontsize=8.5,
+                    color=P["ink2"],
+                )
+        ax.set_yticks(range(len(HEADLINE)), [f"{t} {'↑' if up else '↓'}" for _, _, t, up in HEADLINE])
+        ax.set_ylim(len(HEADLINE) - 0.5, -0.5)
+        ax.set_xlim(0, 1.12)
+        ax.set_xticks([0, 0.25, 0.5, 0.75, 1])
+        _pct_axis(ax)
+        ax.set_title(title)
+        _no_ygrid(ax)
+    fig.legend(
+        handles=[Patch(color=C("base"), label="Gemma 4 E4B (base)"), Patch(color=C("kitsune-sft"), label="Kitsune (released)")],
+        loc="lower center", ncol=2, bbox_to_anchor=(0.5, -0.07),
+    )  # fmt: skip
+    fig.tight_layout()
+    return fig
+
+
+def judge_summary() -> Any:
+    fig, ax = plt.subplots(figsize=(8, 2.6))
+    rows = []
+    for lang, name in (("ja", "Japanese"), ("en", "English")):
+        rows += [
+            (v, f"{name}, {label.split(', ')[1]}")
+            for v, label in _judge(lang)
+            if label.startswith("released vs base")
+        ]
+    for i, (v, name) in enumerate(rows):
+        c, lm = v["net_preference"], "equal-length" in name
+        col = C("kitsune-sft") if lm else P["ink2"]
+        ax.errorbar(c["mean"], i, xerr=[[c["mean"] - c["low"]], [c["high"] - c["mean"]]], fmt="D" if lm else "o",
+                    color=col, ms=6, elinewidth=1.8, capsize=0)  # fmt: skip
+        ax.annotate(f"{c['mean']:+.2f}", (c["high"], i), xytext=(6, -3), textcoords="offset points", fontsize=8.5,
+                    color=P["ink2"])  # fmt: skip
+    ax.set_yticks(range(len(rows)), [r[1] for r in rows])
+    ax.set_ylim(len(rows) - 0.5, -0.5)
+    ax.axvline(0, color=P["ink"], lw=0.9)
+    ax.set_xlim(-1, 1)
+    _no_ygrid(ax)
+    ax.set_xlabel("← judge prefers the base model        released model →")
+    fig.tight_layout()
+    return fig
+
+
 FIGURES = [
+    headline, judge_summary,
     data_funnel, data_rejections, sft_loss, sft_dynamics, sft_runs, ablations, dpo_training, dpo_rewards,
     eval_metrics, eval_lengths, eval_length_grid, eval_diversity, judge_preference, judge_outcomes, judge_validation,
     safety, lmeval, ppl_leakage, compute,

@@ -1,11 +1,11 @@
-/* Plain grey-and-white deck: slate ink on white, cool light-grey boxes, no accent colour. */
+/* Plain academic deck: green-grey ink on white, light sage boxes, the site's emerald for headings' accents. */
 :root {
-  --k-ink: #0f172a;
-  --k-ink-2: #334155;
-  --k-muted: #64748b;
-  --k-line: #e2e8f0;
-  --k-box: #f1f5f9;
-  --slidev-theme-primary: #334155;
+  --k-ink: #0c1f1a;
+  --k-ink-2: #2e4841;
+  --k-muted: #577069;
+  --k-line: #d6e5df;
+  --k-box: #ebf4f0;
+  --slidev-theme-primary: #0b7a62;
 }
 
 .slidev-layout {
