@@ -4,7 +4,7 @@
     python -m kitsune.hub sync           # create the repos (private) and upload each local mirror
     python -m kitsune.hub collection     # create or update the private collection
 
-Local mirror (``$KITSUNE_RELEASE``, default ``../kitsune-release``):
+Local mirror (``$KITSUNE_RELEASE``, default ``../kitsune-tales-qwen-site``):
 
     huggingface/models/<repo>/      one folder per model repo (merged, LoRA, GGUF)
     huggingface/datasets/<repo>/    one folder per dataset repo
@@ -29,7 +29,7 @@ from pathlib import Path
 from kitsune import versions
 
 R = Path("reports")
-RELEASE = Path(os.environ.get("KITSUNE_RELEASE", "../kitsune-release"))
+RELEASE = Path(os.environ.get("KITSUNE_RELEASE", "../kitsune-tales-qwen-site"))
 GITHUB = "https://github.com/whoashish115/kitsune-tales-qwen"
 SITE = "https://kitsune-tales-qwen.vercel.app"
 HF = "https://huggingface.co"
@@ -319,15 +319,6 @@ Apache-2.0. The data was generated with Apache-2.0 models whose licenses allow t
 """
 
 
-def space_readme() -> str:
-    from importlib import util
-
-    spec = util.spec_from_file_location("build_space", Path("demo/build_space.py"))
-    mod = util.module_from_spec(spec)  # type: ignore[arg-type]
-    spec.loader.exec_module(mod)  # type: ignore[union-attr]
-    return mod.SPACE_README
-
-
 # ---------------------------------------------------------------------------------------------------------- staging
 
 
@@ -413,7 +404,7 @@ def upload_space() -> None:
         repo_type="space",
         folder_path=str(local_dir("space")),
         delete_patterns=["*"],  # mirror the local folder exactly
-        commit_message="Playground app (ZeroGPU)",
+        commit_message="Kitsune Tales app (ZeroGPU)",
     )
     api.request_space_hardware(REPOS["space"], "zero-a10g")
     print("uploaded Space", REPOS["space"])
@@ -437,7 +428,7 @@ def collection() -> None:
         "en-lora": "English LoRA adapter",
         "data-jp": "Japanese SFT data (10,090 / 302)",
         "data-en": "English SFT data (6,647 / 193)",
-        "space": "Playground for both models",
+        "space": "Demo for both models (ZeroGPU)",
     }
     present = {i.item_id for i in c.items}
     for key, note in notes.items():
@@ -445,6 +436,7 @@ def collection() -> None:
             api.add_collection_item(
                 c.slug, item_id=REPOS[key], item_type=KIND.get(key, "model"), note=note, exists_ok=True
             )
+    api.update_collection_metadata(c.slug, theme="green")
     print("collection", f"{HF}/collections/{c.slug}")
 
 
