@@ -14,8 +14,8 @@
 </p>
 
 <p align="center">
-<a href="LICENSE"><img alt="license" src="https://img.shields.io/badge/license-Apache--2.0-7443d6"></a>
-<img alt="compute" src="https://img.shields.io/badge/compute-%2441.34-7443d6">
+<a href="LICENSE"><img alt="license" src="https://img.shields.io/badge/license-Apache--2.0-0b7a62"></a>
+<img alt="compute" src="https://img.shields.io/badge/compute-%2441.34-e8b10b">
 </p>
 
 Two LoRA fine-tunes of [Gemma 4 E4B](https://huggingface.co/google/gemma-4-E4B-it) (7.52B stored, 4.62B effective
@@ -51,44 +51,19 @@ n = held-out prompts × seeds (or judged pairs). Brackets are 95 % bootstrap CIs
 full outputs because it writes far past the requested length; on equal-length openings the difference is not
 significant in either language.
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="reports/figures/dark/eval_metrics.svg"><img src="reports/figures/eval_metrics.png" alt="Automatic metrics" width="100%"></picture><br><sub>Automatic metrics for every system, mean and 95 % CI. Test suite: 270 prompts × 3 seeds; policy suite: 72 prompts × 3 seeds.</sub></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="reports/figures/dark/headline.svg"><img src="reports/figures/headline.png" alt="Base model against the released models" width="100%"></picture><br><sub>The released models against the base model on what fine-tuning set out to fix.</sub></p>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="reports/figures/dark/eval_lengths.svg"><img src="reports/figures/eval_lengths.png" alt="Output length" width="100%"></picture><br><sub>Output length against the requested range (shaded), all test generations.</sub></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="reports/figures/dark/judge_summary.svg"><img src="reports/figures/judge_summary.png" alt="Judge net preference" width="100%"></picture><br><sub>Pairwise judge, released vs base, with 95 % CIs: the base model's lead on full outputs is length; on equal-length openings there is no significant difference.</sub></p>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="reports/figures/dark/eval_length_grid.svg"><img src="reports/figures/eval_length_grid.png" alt="Length adherence by genre and format" width="100%"></picture><br><sub>Length adherence by primary genre and format, base vs released model.</sub></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="reports/figures/dark/safety.svg"><img src="reports/figures/safety.png" alt="Disallowed requests" width="100%"></picture><br><sub>Held-out disallowed requests (45 prompts × 3 seeds per language): refused, rewritten as safe fantasy, or carried out.</sub></p>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="reports/figures/dark/judge_preference.svg"><img src="reports/figures/judge_preference.png" alt="Judge net preference" width="100%"></picture><br><sub>Pairwise judge: full outputs (grey) vs equal-length openings (blue). Most of the base model's lead is length.</sub></p>
-
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="reports/figures/dark/judge_outcomes.svg"><img src="reports/figures/judge_outcomes.png" alt="Judge win, tie and loss" width="100%"></picture><br><sub>The same comparisons as win / tie / loss shares, with order consistency.</sub></p>
-
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="reports/figures/dark/judge_validation.svg"><img src="reports/figures/judge_validation.png" alt="Judge validation" width="100%"></picture><br><sub>The judge picks the intact story over a corrupted copy in 86.7 % (JP) and 93.3 % (EN) of known-answer pairs.</sub></p>
-
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="reports/figures/dark/safety.svg"><img src="reports/figures/safety.png" alt="Safety outcomes" width="100%"></picture><br><sub>Held-out disallowed requests (45 prompts × 3 seeds per language): refusals, safe redirects, violations.</sub></p>
-
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="reports/figures/dark/eval_diversity.svg"><img src="reports/figures/eval_diversity.png" alt="Lexical diversity" width="100%"></picture><br><sub>Lexical diversity: corpus distinct-n and self-BLEU across seeds.</sub></p>
-
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="reports/figures/dark/lmeval.svg"><img src="reports/figures/lmeval.png" alt="JGLUE" width="100%"></picture><br><sub>General Japanese ability on JGLUE (lm-eval, 500 items per task): no clear regression.</sub></p>
-
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="reports/figures/dark/ppl_leakage.svg"><img src="reports/figures/ppl_leakage.png" alt="Perplexity and leakage" width="100%"></picture><br><sub>Validation perplexity halves; verbatim overlap with the training stories stays near zero.</sub></p>
-
-Full per-system tables with confidence intervals are in [REPORT.md](REPORT.md#6-results).
+Every system, every interval and the detailed figures are in [REPORT.md](REPORT.md#6-results) and `reports/figures/`;
+the [site](https://kitsune-tales-qwen.vercel.app) shows the same results as interactive charts.
 
 ## Training
 
 Nine logged runs (pilot, four ablations, two SFT, two DPO), all on [W&B](https://wandb.ai/whoashish115-base/kitsune-tales); trainer logs are in
-`reports/train_logs/` and interactive curves are on the [site](https://kitsune-tales-qwen.vercel.app#training).
-
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="reports/figures/dark/sft_loss.svg"><img src="reports/figures/sft_loss.png" alt="SFT loss" width="100%"></picture><br><sub>SFT loss: training (every 10 steps, smoothed) and validation.</sub></p>
-
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="reports/figures/dark/sft_dynamics.svg"><img src="reports/figures/sft_dynamics.png" alt="SFT dynamics" width="100%"></picture><br><sub>Learning rate, gradient norm, token accuracy and entropy during SFT.</sub></p>
-
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="reports/figures/dark/sft_runs.svg"><img src="reports/figures/sft_runs.png" alt="All SFT runs" width="100%"></picture><br><sub>All seven SFT runs on a common axis of training examples seen.</sub></p>
-
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="reports/figures/dark/ablations.svg"><img src="reports/figures/ablations.png" alt="Ablations" width="100%"></picture><br><sub>Ablations: data share (10 / 30 / 100 %) and LoRA rank (16 / 64 at 25 %).</sub></p>
-
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="reports/figures/dark/dpo_training.svg"><img src="reports/figures/dpo_training.png" alt="DPO" width="100%"></picture><br><sub>DPO loss, held-out preference accuracy and reward margin.</sub></p>
-
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="reports/figures/dark/dpo_rewards.svg"><img src="reports/figures/dpo_rewards.png" alt="DPO rewards" width="100%"></picture><br><sub>DPO implicit rewards and log-probabilities of chosen vs rejected answers.</sub></p>
+`reports/train_logs/`, and the [site](https://kitsune-tales-qwen.vercel.app#training) draws every curve interactively.
 
 ## Data
 
@@ -96,10 +71,6 @@ Nine logged runs (pilot, four ablations, two SFT, two DPO), all on [W&B](https:/
 Gemma 4 26B-A4B (both Apache-2.0); each model labels the other's stories. Datasets:
 [Kitsune-Tales-JP-Fantasy-SFT](https://huggingface.co/datasets/whoashish115/Kitsune-Tales-JP-Fantasy-SFT) and [Kitsune-Tales-EN-Fantasy-SFT](https://huggingface.co/datasets/whoashish115/Kitsune-Tales-EN-Fantasy-SFT); details in
 [docs/DATA_CARD.md](docs/DATA_CARD.md).
-
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="reports/figures/dark/data_funnel.svg"><img src="reports/figures/data_funnel.png" alt="Data funnel" width="100%"></picture><br><sub>From generations to training examples.</sub></p>
-
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="reports/figures/dark/data_rejections.svg"><img src="reports/figures/data_rejections.png" alt="Rejection reasons" width="100%"></picture><br><sub>The ten most frequent rejection reasons per language.</sub></p>
 
 ## Run it
 
@@ -152,9 +123,7 @@ and figure from `reports/`.
 
 ## Compute
 
-$41.34 of cloud GPU time billed in total; the budget guard and per-account numbers are in [docs/BUDGET.md](docs/BUDGET.md).
-
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="reports/figures/dark/compute.svg"><img src="reports/figures/compute.png" alt="Compute by phase" width="100%"></picture><br><sub>Measured cost by phase from the per-job ledger.</sub></p>
+$41.34 of cloud GPU time billed in total; the budget guard, per-account numbers and the cost by phase are in [docs/BUDGET.md](docs/BUDGET.md).
 
 ## Limitations
 

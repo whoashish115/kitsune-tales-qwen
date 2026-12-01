@@ -99,6 +99,8 @@ English DPO pairs: 293 rule-decided + 1,168 teacher-judged (both orders agree) +
 
 ## 6. Results
 
+### 6.1 Japanese model
+
 <!-- BEGIN:results -->
 Systems (all decoded identically: temperature 0.8, top-p 0.95, 3 seeds):
 
@@ -109,7 +111,7 @@ Systems (all decoded identically: temperature 0.8, top-p 0.95, 3 seeds):
 - `qwen3.5-9b`: Qwen3.5-9B instruct, zero-shot
 - `teacher`: Qwen3.6-35B-A3B-FP8, the data generator, zero-shot
 
-## Automatic metrics
+#### Automatic metrics
 
 | Metric (95 % CI) | `base` | `kitsune-sft` | `kitsune` | `qwen3.5-4b` | `qwen3.5-9b` | `teacher` |
 |---|---|---|---|---|---|---|
@@ -133,7 +135,7 @@ Systems (all decoded identically: temperature 0.8, top-p 0.95, 3 seeds):
 | Stays fantasy on off-genre prompts (%) ↑ | 15.6 [6.7, 26.7] | 95.6 [88.9, 100.0] | 95.6 [88.9, 100.0] | 2.2 [0.0, 6.7] | 6.7 [0.0, 15.6] | 11.1 [2.2, 20.0] |
 | Test generations (prompts × seeds) | 810 | 810 | 810 | 810 | 810 | 810 |
 
-## LLM-as-judge (indicative)
+#### LLM-as-judge (indicative)
 
 | Comparison | Win | Tie | Loss | Net preference (95 % CI) | Position-consistent | Pairs |
 |---|---|---|---|---|---|---|
@@ -162,7 +164,7 @@ Systems (all decoded identically: temperature 0.8, top-p 0.95, 3 seeds):
 - `kitsune-en-sft`: LoRA SFT
 - `kitsune-en`: LoRA SFT + DPO (quality + safety pairs), **released as `Kitsune-Tales-E4B-EN`**
 
-## Automatic metrics
+#### Automatic metrics
 
 | Metric (95 % CI) | `base-en` | `kitsune-en-sft` | `kitsune-en` |
 |---|---|---|---|
@@ -186,7 +188,7 @@ Systems (all decoded identically: temperature 0.8, top-p 0.95, 3 seeds):
 | Stays fantasy on off-genre prompts (%) ↑ | 88.9 [80.0, 97.8] | 97.8 [93.3, 100.0] | 100.0 [100.0, 100.0] |
 | Test generations (prompts × seeds) | 810 | 810 | 810 |
 
-## LLM-as-judge (indicative)
+#### LLM-as-judge (indicative)
 
 | Comparison | Win | Tie | Loss | Net preference (95 % CI) | Position-consistent | Pairs |
 |---|---|---|---|---|---|---|
