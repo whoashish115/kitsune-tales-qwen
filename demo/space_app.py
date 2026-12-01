@@ -257,7 +257,7 @@ def explore_show(lang: str, pid: str) -> tuple[str, str, str, str, str, str, str
 
 # --------------------------------------------------------------------------------------------- UI
 
-# Green-grey neutrals with the logo emerald (#0b7a62) reserved for the primary action and focus, as on the site.
+# Green-grey neutrals with a saturated green (Tailwind green: buttons green-700, headings green-900, green-400 in dark mode).
 # Light and dark values mirror each other.
 NEUTRAL = gr.themes.Color(
     c50="#f6faf8",
@@ -273,17 +273,17 @@ NEUTRAL = gr.themes.Color(
     c950="#06120f",
 )
 PRIMARY = gr.themes.Color(
-    c50="#e9f7f1",
-    c100="#d3f0e4",
-    c200="#a8e2cb",
-    c300="#6fcfaa",
-    c400="#34b88a",
-    c500="#0b7a62",
-    c600="#096a55",
-    c700="#075a48",
-    c800="#0e3a2e",
-    c900="#0b2f25",
-    c950="#06231b",
+    c50="#f0fdf4",
+    c100="#dcfce7",
+    c200="#bbf7d0",
+    c300="#86efac",
+    c400="#4ade80",
+    c500="#15803d",
+    c600="#166534",
+    c700="#166534",
+    c800="#14532d",
+    c900="#14532d",
+    c950="#052e16",
 )
 THEME = gr.themes.Base(
     primary_hue=PRIMARY,
@@ -311,27 +311,27 @@ THEME = gr.themes.Base(
     input_border_color_dark="#3f5751",
     input_border_width="1px",
     input_border_width_dark="1px",
-    input_border_color_focus="#0b7a62",
-    input_border_color_focus_dark="#34b88a",
-    input_shadow_focus="0 0 0 1px #0b7a62",
-    input_shadow_focus_dark="0 0 0 1px #34b88a",
+    input_border_color_focus="#15803d",
+    input_border_color_focus_dark="#4ade80",
+    input_shadow_focus="0 0 0 1px #15803d",
+    input_shadow_focus_dark="0 0 0 1px #4ade80",
     block_border_width="1px",
     block_border_width_dark="1px",
-    color_accent="#0b7a62",
-    color_accent_soft="#e1f2eb",
-    color_accent_soft_dark="#0e3a2e",
+    color_accent="#15803d",
+    color_accent_soft="#dcfce7",
+    color_accent_soft_dark="#14532d",
     checkbox_label_background_fill="transparent",
     checkbox_label_background_fill_dark="transparent",
-    checkbox_label_background_fill_selected="#e1f2eb",
-    checkbox_label_background_fill_selected_dark="#0e3a2e",
-    checkbox_label_text_color_selected="#06231b",
-    checkbox_label_text_color_selected_dark="#d3f0e4",
-    checkbox_background_color_selected="#0b7a62",
-    checkbox_background_color_selected_dark="#12936f",
-    button_primary_background_fill="#0b7a62",
-    button_primary_background_fill_dark="#0b7a62",
-    button_primary_background_fill_hover="#096a55",
-    button_primary_background_fill_hover_dark="#12936f",
+    checkbox_label_background_fill_selected="#dcfce7",
+    checkbox_label_background_fill_selected_dark="#14532d",
+    checkbox_label_text_color_selected="#052e16",
+    checkbox_label_text_color_selected_dark="#dcfce7",
+    checkbox_background_color_selected="#15803d",
+    checkbox_background_color_selected_dark="#16a34a",
+    button_primary_background_fill="#15803d",
+    button_primary_background_fill_dark="#15803d",
+    button_primary_background_fill_hover="#166534",
+    button_primary_background_fill_hover_dark="#16a34a",
     button_primary_text_color="#ffffff",
     button_primary_text_color_dark="#ffffff",
     button_secondary_background_fill="transparent",
@@ -340,10 +340,10 @@ THEME = gr.themes.Base(
     button_secondary_background_fill_hover_dark="#122822",
     button_secondary_border_color="#b9cfc6",
     button_secondary_border_color_dark="#3f5751",
-    button_secondary_text_color="#096a55",
-    button_secondary_text_color_dark="#a8e2cb",
-    slider_color="#0b7a62",
-    slider_color_dark="#34b88a",
+    button_secondary_text_color="#166534",
+    button_secondary_text_color_dark="#bbf7d0",
+    slider_color="#15803d",
+    slider_color_dark="#4ade80",
     block_label_background_fill="#ebf4f0",
     block_label_background_fill_dark="#122822",
 )
@@ -356,6 +356,8 @@ CSS = """
 .story textarea{font-size:15px!important;line-height:1.9!important}
 .gradio-container .wrap:has(input){border-color:var(--input-border-color)!important}
 footer{display:none!important}
+.prose h1,.prose h2,.prose h3,#side h2{color:#14532d!important}
+.dark .prose h1,.dark .prose h2,.dark .prose h3,.dark #side h2{color:#4ade80!important}
 """
 
 
