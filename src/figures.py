@@ -32,8 +32,9 @@ from matplotlib.ticker import FuncFormatter, PercentFormatter
 R = Path("reports")
 OUT = R / "figures"
 
-# Emerald and gold, shared with the site's theme: released models are emerald, the base model is gold. The order
-# base, Qwen3.5-4B, Qwen3.5-9B, teacher, other Kitsune variant, released model passes the CVD checks on adjacent rows.
+# Green and gold shades only, shared with the site: released models emerald, the base model gold, the other Kitsune
+# variant light green, the teacher dark green, Qwen3.5-4B / 9B light / dark gold. Every row is labelled, so identity
+# never rests on colour alone.
 THEMES: dict[str, dict[str, Any]] = {
     "light": {
         "ink": "#0c1f1a", "ink2": "#2e4841", "muted": "#577069", "grid": "#dbe7e2",
@@ -41,8 +42,8 @@ THEMES: dict[str, dict[str, Any]] = {
         "seq": ("#6abf9b", "#23926a", "#0b5e45"), "heat": ("#f2f8f5", "#0b5e45"),
         "sys": {
             "kitsune-sft": "#109e70", "kitsune-en": "#109e70", "base": "#d99400", "base-en": "#d99400",
-            "kitsune": "#2a78d6", "kitsune-en-sft": "#2a78d6", "qwen3.5-4b": "#e0709c", "qwen3.5-9b": "#6250d6",
-            "teacher": "#eb6834",
+            "kitsune": "#6abf9b", "kitsune-en-sft": "#6abf9b", "qwen3.5-4b": "#e9bf4d", "qwen3.5-9b": "#8a5a00",
+            "teacher": "#0b5e45",
         },
     },
     "dark": {
@@ -51,8 +52,8 @@ THEMES: dict[str, dict[str, Any]] = {
         "seq": ("#1d5c47", "#2fa57a", "#8fdcbc"), "heat": ("#0b1c18", "#8fdcbc"),
         "sys": {
             "kitsune-sft": "#199e70", "kitsune-en": "#199e70", "base": "#c98500", "base-en": "#c98500",
-            "kitsune": "#3987e5", "kitsune-en-sft": "#3987e5", "qwen3.5-4b": "#d55181", "qwen3.5-9b": "#9085e9",
-            "teacher": "#d95926",
+            "kitsune": "#8fdcbc", "kitsune-en-sft": "#8fdcbc", "qwen3.5-4b": "#f2d27a", "qwen3.5-9b": "#b07a12",
+            "teacher": "#2fa57a",
         },
     },
 }  # fmt: skip
