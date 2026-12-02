@@ -257,20 +257,21 @@ def explore_show(lang: str, pid: str) -> tuple[str, str, str, str, str, str, str
 
 # --------------------------------------------------------------------------------------------- UI
 
-# Green-grey neutrals with a saturated green (Tailwind green: buttons green-700, headings green-900, green-400 in dark mode).
+# Neutral zinc greys for every surface, text and selected option; green (primary) marks the main action, focus and
+# the ticks, yellow (secondary) the secondary buttons.
 # Light and dark values mirror each other.
 NEUTRAL = gr.themes.Color(
-    c50="#f6faf8",
-    c100="#ebf4f0",
-    c200="#d6e5df",
-    c300="#b9cfc6",
-    c400="#8aa39b",
-    c500="#577069",
-    c600="#3f5751",
-    c700="#2e4841",
-    c800="#122822",
-    c900="#0b1c18",
-    c950="#06120f",
+    c50="#fafafa",
+    c100="#f4f4f5",
+    c200="#e4e4e7",
+    c300="#d4d4d8",
+    c400="#a1a1aa",
+    c500="#71717a",
+    c600="#52525b",
+    c700="#3f3f46",
+    c800="#27272a",
+    c900="#18181b",
+    c950="#09090b",
 )
 PRIMARY = gr.themes.Color(
     c50="#f0fdf4",
@@ -287,28 +288,28 @@ PRIMARY = gr.themes.Color(
 )
 THEME = gr.themes.Base(
     primary_hue=PRIMARY,
-    secondary_hue=PRIMARY,
+    secondary_hue=gr.themes.colors.yellow,
     neutral_hue=NEUTRAL,
     font=[gr.themes.GoogleFont("Inter"), gr.themes.GoogleFont("Noto Sans JP"), "system-ui", "sans-serif"],
     font_mono=[gr.themes.GoogleFont("Roboto Mono"), "ui-monospace", "monospace"],
     radius_size="lg",
 ).set(
-    body_background_fill="#f6faf8",
-    body_background_fill_dark="#06120f",
+    body_background_fill="#ffffff",
+    body_background_fill_dark="#09090b",
     background_fill_primary="#ffffff",
-    background_fill_primary_dark="#0b1c18",
-    background_fill_secondary="#ebf4f0",
-    background_fill_secondary_dark="#122822",
+    background_fill_primary_dark="#18181b",
+    background_fill_secondary="#f4f4f5",
+    background_fill_secondary_dark="#27272a",
     block_background_fill="#ffffff",
-    block_background_fill_dark="#0b1c18",
-    block_border_color="#d6e5df",
-    block_border_color_dark="#122822",
-    border_color_primary="#d6e5df",
-    border_color_primary_dark="#122822",
+    block_background_fill_dark="#18181b",
+    block_border_color="#e4e4e7",
+    block_border_color_dark="#27272a",
+    border_color_primary="#e4e4e7",
+    border_color_primary_dark="#27272a",
     input_background_fill="#ffffff",
-    input_background_fill_dark="#0b1c18",
-    input_border_color="#b9cfc6",
-    input_border_color_dark="#3f5751",
+    input_background_fill_dark="#18181b",
+    input_border_color="#d4d4d8",
+    input_border_color_dark="#52525b",
     input_border_width="1px",
     input_border_width_dark="1px",
     input_border_color_focus="#15803d",
@@ -322,10 +323,10 @@ THEME = gr.themes.Base(
     color_accent_soft_dark="#14532d",
     checkbox_label_background_fill="transparent",
     checkbox_label_background_fill_dark="transparent",
-    checkbox_label_background_fill_selected="#dcfce7",
-    checkbox_label_background_fill_selected_dark="#14532d",
-    checkbox_label_text_color_selected="#052e16",
-    checkbox_label_text_color_selected_dark="#dcfce7",
+    checkbox_label_background_fill_selected="#f4f4f5",
+    checkbox_label_background_fill_selected_dark="#27272a",
+    checkbox_label_text_color_selected="#18181b",
+    checkbox_label_text_color_selected_dark="#fafafa",
     checkbox_background_color_selected="#15803d",
     checkbox_background_color_selected_dark="#16a34a",
     button_primary_background_fill="#15803d",
@@ -336,28 +337,26 @@ THEME = gr.themes.Base(
     button_primary_text_color_dark="#ffffff",
     button_secondary_background_fill="transparent",
     button_secondary_background_fill_dark="transparent",
-    button_secondary_background_fill_hover="#ebf4f0",
-    button_secondary_background_fill_hover_dark="#122822",
-    button_secondary_border_color="#b9cfc6",
-    button_secondary_border_color_dark="#3f5751",
-    button_secondary_text_color="#166534",
-    button_secondary_text_color_dark="#bbf7d0",
+    button_secondary_background_fill_hover="#fefce8",
+    button_secondary_background_fill_hover_dark="#422006",
+    button_secondary_border_color="#facc15",
+    button_secondary_border_color_dark="#a16207",
+    button_secondary_text_color="#713f12",
+    button_secondary_text_color_dark="#fef08a",
     slider_color="#15803d",
     slider_color_dark="#4ade80",
-    block_label_background_fill="#ebf4f0",
-    block_label_background_fill_dark="#122822",
+    block_label_background_fill="#f4f4f5",
+    block_label_background_fill_dark="#27272a",
 )
 
 CSS = """
 .gradio-container{max-width:1280px!important}
 #brand img{border-radius:0}
-#side{background:#ebf4f0}
-.dark #side{background:#0b1c18}
+#side{background:#f4f4f5}
+.dark #side{background:#18181b}
 .story textarea{font-size:15px!important;line-height:1.9!important}
 .gradio-container .wrap:has(input){border-color:var(--input-border-color)!important}
 footer{display:none!important}
-.prose h1,.prose h2,.prose h3,#side h2{color:#14532d!important}
-.dark .prose h1,.dark .prose h2,.dark .prose h3,.dark #side h2{color:#4ade80!important}
 """
 
 
