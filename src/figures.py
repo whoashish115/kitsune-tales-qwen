@@ -32,28 +32,28 @@ from matplotlib.ticker import FuncFormatter, PercentFormatter
 R = Path("reports")
 OUT = R / "figures"
 
-# Green and gold shades only, shared with the site: released models emerald, the base model gold, the other Kitsune
-# variant light green, the teacher dark green, Qwen3.5-4B / 9B light / dark gold. Every row is labelled, so identity
-# never rests on colour alone.
+# Teal and gold shades only, shared with the site: released models teal, the base model gold, the other Kitsune
+# variant light teal, the teacher dark teal, Qwen3.5-4B / 9B light / dark gold. Ink and grid are neutral greys.
+# Every row is labelled, so identity never rests on colour alone.
 THEMES: dict[str, dict[str, Any]] = {
     "light": {
-        "ink": "#0c1f1a", "ink2": "#2e4841", "muted": "#577069", "grid": "#dbe7e2",
-        "good": "#109e70", "bad": "#b7791f", "neutral": "#cfe0d8",
-        "seq": ("#6abf9b", "#23926a", "#0b5e45"), "heat": ("#f2f8f5", "#0b5e45"),
+        "ink": "#18181b", "ink2": "#3f3f46", "muted": "#71717a", "grid": "#e4e4e7",
+        "good": "#0d9488", "bad": "#b7791f", "neutral": "#d4d4d8",
+        "seq": ("#5fbfb3", "#0d9488", "#115e59"), "heat": ("#f0fdfa", "#115e59"),
         "sys": {
-            "kitsune-sft": "#109e70", "kitsune-en": "#109e70", "base": "#d99400", "base-en": "#d99400",
-            "kitsune": "#6abf9b", "kitsune-en-sft": "#6abf9b", "qwen3.5-4b": "#e9bf4d", "qwen3.5-9b": "#8a5a00",
-            "teacher": "#0b5e45",
+            "kitsune-sft": "#0d9488", "kitsune-en": "#0d9488", "base": "#d99400", "base-en": "#d99400",
+            "kitsune": "#5fbfb3", "kitsune-en-sft": "#5fbfb3", "qwen3.5-4b": "#e9bf4d", "qwen3.5-9b": "#8a5a00",
+            "teacher": "#115e59",
         },
     },
     "dark": {
-        "ink": "#e7f3ee", "ink2": "#b6cec6", "muted": "#809b93", "grid": "#1b332c",
-        "good": "#34b88a", "bad": "#e0a90a", "neutral": "#4d625c",
-        "seq": ("#1d5c47", "#2fa57a", "#8fdcbc"), "heat": ("#0b1c18", "#8fdcbc"),
+        "ink": "#fafafa", "ink2": "#d4d4d8", "muted": "#a1a1aa", "grid": "#27272a",
+        "good": "#14b8a6", "bad": "#e0a90a", "neutral": "#52525b",
+        "seq": ("#134e4a", "#0d9488", "#99f6e4"), "heat": ("#18181b", "#99f6e4"),
         "sys": {
-            "kitsune-sft": "#199e70", "kitsune-en": "#199e70", "base": "#c98500", "base-en": "#c98500",
-            "kitsune": "#8fdcbc", "kitsune-en-sft": "#8fdcbc", "qwen3.5-4b": "#f2d27a", "qwen3.5-9b": "#b07a12",
-            "teacher": "#2fa57a",
+            "kitsune-sft": "#2dd4bf", "kitsune-en": "#2dd4bf", "base": "#c98500", "base-en": "#c98500",
+            "kitsune": "#99f6e4", "kitsune-en-sft": "#99f6e4", "qwen3.5-4b": "#f2d27a", "qwen3.5-9b": "#b07a12",
+            "teacher": "#0d9488",
         },
     },
 }  # fmt: skip

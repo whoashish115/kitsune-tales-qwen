@@ -1,11 +1,11 @@
-/* Plain academic deck: green-grey ink on white, light sage boxes, the site's emerald for headings' accents. */
+/* Plain academic deck: neutral ink on white, light grey boxes, the site's teal for accents. */
 :root {
-  --k-ink: #0c1f1a;
-  --k-ink-2: #2e4841;
-  --k-muted: #577069;
-  --k-line: #d6e5df;
-  --k-box: #ebf4f0;
-  --slidev-theme-primary: #0b7a62;
+  --k-ink: #18181b;
+  --k-ink-2: #3f3f46;
+  --k-muted: #71717a;
+  --k-line: #e4e4e7;
+  --k-box: #f4f4f5;
+  --slidev-theme-primary: #0f766e;
 }
 
 .slidev-layout {
