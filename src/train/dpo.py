@@ -284,7 +284,8 @@ def train_dpo(
         "job_usd": hours * rate,
     }
     wandb.log({"cost/cumulative_usd": prior_spend_usd + hours * rate})
-    wandb.summary.update(summary)
+    wandb.summary.update(naming.run_summary(summary))
+    naming.drop_trainer_summary(wandb.summary)
     art = wandb.Artifact(f"adapter-{run_name}", type="model", metadata=summary)
     art.add_dir(str(adapter_dir))
     wandb.log_artifact(art)

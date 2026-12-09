@@ -295,7 +295,8 @@ def train(
     art = wandb.Artifact(f"adapter-{run_name}", type="model", metadata=summary)
     art.add_dir(str(adapter_dir))
     wandb.log_artifact(art)
-    wandb.summary.update({k: v for k, v in summary.items() if isinstance(v, int | float)})
+    wandb.summary.update(naming.run_summary(summary))
+    naming.drop_trainer_summary(wandb.summary)
     wandb.finish()
     if commit_fn is not None:
         commit_fn()

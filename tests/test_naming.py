@@ -32,3 +32,28 @@ def test_gpu_tag_is_appended(monkeypatch):
 
 def test_seed_suffix():
     assert naming.run_name("dpo", {"lang": "en", "seed": 7}) == "Kitsune-Tales-EN-dpo-s7"
+
+
+def test_run_summary_keeps_only_the_headline_numbers():
+    summary = {
+        "run_name": "sft-main",
+        "eval_ppl": 3.1,
+        "job_hours": 0.5,
+        "job_usd": 2.4,
+        "train_loss": 1.2,
+        "peak_gpu_mem_gib": 41.0,
+        "tokens_per_s_mean": None,
+        "data": {"train": {}},
+    }
+    assert naming.run_summary(summary) == {
+        "eval_ppl": 3.1,
+        "job_hours": 0.5,
+        "job_usd": 2.4,
+        "peak_gpu_mem_gib": 41.0,
+    }
+
+
+def test_drop_trainer_summary():
+    summary = {"train_runtime": 10.0, "total_flos": 1e15, "train/loss": 1.1, "job_usd": 2.4}
+    naming.drop_trainer_summary(summary)
+    assert summary == {"train/loss": 1.1, "job_usd": 2.4}

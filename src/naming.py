@@ -1,9 +1,13 @@
-"""W&B run names and tags.
+"""W&B run names, tags and summary.
 
 Names are ``{family}-{language}-{stage}`` plus the settings that differ from the main run, as in
 Kitsune-Tales-JP-sft, Kitsune-Tales-EN-dpo, Kitsune-Tales-JP-sft-r16-d25 (LoRA rank 16, 25 % of the data) and
 Kitsune-Tales-JP-sft-pilot. Tags: language, stage, run type (pilot, ablation) and GPU. Every setting is in the
 run's config.
+
+The run summary keeps only a few end-of-run numbers (SUMMARY_KEYS). Everything else is either logged at every
+step or kept in the run's summary.json and the adapter artifact's metadata: a value logged once has no step, so
+the workspace would draw it as an empty line chart.
 """
 
 from __future__ import annotations
@@ -12,6 +16,30 @@ import re
 from typing import Any
 
 from kitsune import versions
+
+# End-of-run numbers kept in the W&B run summary.
+SUMMARY_KEYS = ("eval_ppl", "job_hours", "job_usd", "peak_gpu_mem_gib")
+# Values the transformers W&B callback writes to the summary once training ends.
+TRAINER_SUMMARY_KEYS = (
+    "train_runtime",
+    "train_samples_per_second",
+    "train_steps_per_second",
+    "train_loss",
+    "total_flos",
+)
+
+
+def run_summary(summary: dict[str, Any]) -> dict[str, float]:
+    """The SUMMARY_KEYS of a run's summary.json that have a number."""
+    return {k: summary[k] for k in SUMMARY_KEYS if isinstance(summary.get(k), int | float)}
+
+
+def drop_trainer_summary(summary: Any) -> None:
+    """Remove the TRAINER_SUMMARY_KEYS from a W&B run summary (wandb.summary)."""
+    present = set(summary.keys())
+    for k in TRAINER_SUMMARY_KEYS:
+        if k in present:
+            del summary[k]
 
 
 def _lang(cfg: dict[str, Any]) -> str:
