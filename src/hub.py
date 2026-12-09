@@ -1,9 +1,9 @@
 """Hugging Face release: repository cards and uploads.
 
-    python -m kitsune.hub stage          # write the local mirror of every Hub repo (cards, figures, logo, local files)
+    python -m kitsune.hub stage          # write the local mirror of every Hub repo (cards, figures, local files)
     python -m kitsune.hub sync           # create the repos (private) and upload each local mirror
     python -m kitsune.hub collection     # create or update the private collection
-    python -m kitsune.hub cards          # refresh only the cards, figures and logo in the mirror and on the Hub
+    python -m kitsune.hub cards          # refresh only the cards and figures in the mirror and on the Hub
 
 Local mirror (``$KITSUNE_RELEASE``, default ``../kitsune-tales-qwen-site``):
 
@@ -75,8 +75,7 @@ def _links(lang: str) -> str:
 
 
 def _header(title: str, subtitle: str, lang: str) -> str:
-    logo = '<img src="logo.png" width="44" alt="Kitsune Tales logo" align="absmiddle">'
-    return f"# {logo} {title}\n\n{subtitle}\n\n{_links(lang)}\n"
+    return f"# {title}\n\n{subtitle}\n\n{_links(lang)}\n"
 
 
 def _split_front(md: str) -> tuple[str, str]:
@@ -363,7 +362,6 @@ def stage() -> None:
         d = local_dir(key)
         (d / "figures").mkdir(parents=True, exist_ok=True)
         (d / "README.md").write_text(card, encoding="utf-8", newline="\n")
-        shutil.copy("assets/logo.png", d / "logo.png")
         for f in FIGS_DATA if key.startswith("data") else FIGS_MODEL if key in ("jp", "en") else []:
             shutil.copy(R / "figures" / f"{f}.png", d / "figures" / f"{f}.png")
         src, names = LOCAL_FILES.get(key, ("", []))
@@ -390,13 +388,13 @@ def _cards() -> dict[str, str]:
 
 
 def stage_cards() -> None:
-    """Write README.md, logo and the card figures into each local mirror; weights and data files are left alone."""
+    """Write README.md and the card figures into each local mirror; weights and data files are left alone."""
     for key, card in _cards().items():
         d = local_dir(key)
         shutil.rmtree(d / "figures", ignore_errors=True)
         (d / "figures").mkdir(parents=True, exist_ok=True)
         (d / "README.md").write_text(card, encoding="utf-8", newline="\n")
-        shutil.copy("assets/logo.png", d / "logo.png")
+        (d / "logo.png").unlink(missing_ok=True)  # the logo is used only by the Space
         figs = FIGS_DATA if key.startswith("data") else FIGS_MODEL if key in ("jp", "en") else []
         for f in figs:
             shutil.copy(R / "figures" / f"{f}.png", d / "figures" / f"{f}.png")
@@ -404,7 +402,7 @@ def stage_cards() -> None:
 
 
 def cards() -> None:
-    """Stage the cards, then upload only README.md, logo.png and figures/ to each repo (old figures are removed)."""
+    """Stage the cards, then upload only README.md and figures/ to each repo (old figures and the logo are removed)."""
     stage_cards()
     api = _api()
     for key in _cards():
@@ -412,9 +410,9 @@ def cards() -> None:
             repo_id=REPOS[key],
             repo_type=KIND.get(key, "model"),
             folder_path=str(local_dir(key)),
-            allow_patterns=["README.md", "logo.png", "figures/*"],
-            delete_patterns=["figures/*"],
-            commit_message="docs: shorter card with the new figures",
+            allow_patterns=["README.md", "figures/*"],
+            delete_patterns=["figures/*", "logo.png"],
+            commit_message="docs: card in green, without the logo",
         )
         print("card uploaded", REPOS[key])
 

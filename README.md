@@ -1,5 +1,3 @@
-<p align="center"><img src="assets/logo.png" width="120" alt="Kitsune Tales logo"></p>
-
 <h1 align="center">Kitsune Tales</h1>
 
 <p align="center">Small open models for original fantasy light-novel fiction in Japanese and English.</p>

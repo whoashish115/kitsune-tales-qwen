@@ -19,7 +19,6 @@ layout: center
 class: text-center
 ---
 
-<img src="../assets/logo.png" class="mx-auto w-20 mb-6" alt="Kitsune Tales logo" />
 
 # Kitsune Tales
 
