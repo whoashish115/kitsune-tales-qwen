@@ -1,11 +1,11 @@
-/* Plain academic deck: neutral ink on white, light grey boxes, the site's teal for accents. */
+/* Plain academic deck: neutral ink on white, light grey boxes, the site's green for accents. */
 :root {
   --k-ink: #18181b;
   --k-ink-2: #3f3f46;
   --k-muted: #71717a;
   --k-line: #e4e4e7;
   --k-box: #f4f4f5;
-  --slidev-theme-primary: #0f766e;
+  --slidev-theme-primary: #15803d;
 }
 
 .slidev-layout {

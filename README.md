@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-<a href="LICENSE"><img alt="license" src="https://img.shields.io/badge/license-Apache--2.0-0f766e"></a>
+<a href="LICENSE"><img alt="license" src="https://img.shields.io/badge/license-Apache--2.0-15803d"></a>
 <img alt="compute" src="https://img.shields.io/badge/compute-%2441.34-e8b10b">
 </p>
 

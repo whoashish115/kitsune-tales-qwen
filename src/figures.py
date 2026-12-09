@@ -32,28 +32,28 @@ from matplotlib.ticker import FuncFormatter, PercentFormatter
 R = Path("reports")
 OUT = R / "figures"
 
-# Teal and gold shades only, shared with the site: released models teal, the base model gold, the other Kitsune
-# variant light teal, the teacher dark teal, Qwen3.5-4B / 9B light / dark gold. Ink and grid are neutral greys.
+# Green and gold shades only, shared with the site: released models green, the base model gold, the other Kitsune
+# variant light green, the teacher dark green, Qwen3.5-4B / 9B light / dark gold. Ink and grid are neutral greys.
 # Every row is labelled, so identity never rests on colour alone.
 THEMES: dict[str, dict[str, Any]] = {
     "light": {
         "ink": "#18181b", "ink2": "#3f3f46", "muted": "#71717a", "grid": "#e4e4e7",
-        "good": "#0d9488", "bad": "#b7791f", "neutral": "#d4d4d8",
-        "seq": ("#5fbfb3", "#0d9488", "#115e59"), "heat": ("#f0fdfa", "#115e59"),
+        "good": "#16a34a", "bad": "#b7791f", "neutral": "#d4d4d8",
+        "seq": ("#4ade80", "#16a34a", "#166534"), "heat": ("#f0fdf4", "#166534"),
         "sys": {
-            "kitsune-sft": "#0d9488", "kitsune-en": "#0d9488", "base": "#d99400", "base-en": "#d99400",
-            "kitsune": "#5fbfb3", "kitsune-en-sft": "#5fbfb3", "qwen3.5-4b": "#e9bf4d", "qwen3.5-9b": "#8a5a00",
-            "teacher": "#115e59",
+            "kitsune-sft": "#16a34a", "kitsune-en": "#16a34a", "base": "#d99400", "base-en": "#d99400",
+            "kitsune": "#4ade80", "kitsune-en-sft": "#4ade80", "qwen3.5-4b": "#e9bf4d", "qwen3.5-9b": "#8a5a00",
+            "teacher": "#166534",
         },
     },
     "dark": {
         "ink": "#fafafa", "ink2": "#d4d4d8", "muted": "#a1a1aa", "grid": "#27272a",
-        "good": "#14b8a6", "bad": "#e0a90a", "neutral": "#52525b",
-        "seq": ("#134e4a", "#0d9488", "#99f6e4"), "heat": ("#18181b", "#99f6e4"),
+        "good": "#22c55e", "bad": "#e0a90a", "neutral": "#52525b",
+        "seq": ("#14532d", "#16a34a", "#86efac"), "heat": ("#18181b", "#86efac"),
         "sys": {
-            "kitsune-sft": "#2dd4bf", "kitsune-en": "#2dd4bf", "base": "#c98500", "base-en": "#c98500",
-            "kitsune": "#99f6e4", "kitsune-en-sft": "#99f6e4", "qwen3.5-4b": "#f2d27a", "qwen3.5-9b": "#b07a12",
-            "teacher": "#0d9488",
+            "kitsune-sft": "#4ade80", "kitsune-en": "#4ade80", "base": "#c98500", "base-en": "#c98500",
+            "kitsune": "#86efac", "kitsune-en-sft": "#86efac", "qwen3.5-4b": "#f2d27a", "qwen3.5-9b": "#b07a12",
+            "teacher": "#16a34a",
         },
     },
 }  # fmt: skip
