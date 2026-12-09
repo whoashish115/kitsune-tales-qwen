@@ -1,7 +1,7 @@
 # Data scaling (kitsune12): 10 % of the training data, main hyperparameters.
 base_model: google/gemma-4-E4B-it
 base_revision: ee0ef6023621cff504d758262d4e04895a5af4a2
-wandb_group: ablation
+wandb_tag: ablation
 seed: 42
 data_fraction: 0.1
 val_fraction: 1.0

@@ -184,7 +184,7 @@ def train(
     wandb.init(
         project=versions.WANDB_PROJECT,
         entity=os.environ.get("WANDB_ENTITY"),
-        group=cfg.get("wandb_group", "pilot"),
+        job_type="train",
         name=naming.run_name("sft", cfg),
         tags=naming.run_tags("sft", cfg),
         # One W&B run per (run name, data, config): re-runs on new data never append to an old run's history.

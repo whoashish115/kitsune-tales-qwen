@@ -241,7 +241,7 @@ def train_dpo(
     wandb.init(
         project=versions.WANDB_PROJECT,
         entity=os.environ.get("WANDB_ENTITY"),
-        group="dpo",
+        job_type="train",
         name=naming.run_name("dpo", cfg),
         tags=naming.run_tags("dpo", cfg),
         # One W&B run per (run name, pairs, config), as for SFT.

@@ -176,9 +176,8 @@ def hello_gpu(git_commit: str, cumulative_usd: float) -> dict:
     run = wandb.init(
         project=versions.WANDB_PROJECT,
         entity=os.environ.get("WANDB_ENTITY"),
-        group="setup",
-        job_type="hello",
-        name="hello-gpu",
+        job_type="setup",
+        name=f"{versions.MODEL_FAMILY}-gpu-check",
         config={"git_commit": git_commit, "gpu": smi},
     )
     for step in range(5):

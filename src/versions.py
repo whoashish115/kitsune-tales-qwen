@@ -54,7 +54,8 @@ LANG_SUFFIX: dict[str, str] = {"ja": "jp", "en": "en"}
 
 
 def model_slug(lang: str = "ja") -> str:
-    # Same as the display name: Hub repos, GGUF files and run names all use Kitsune-Tales-E4B-JP / -EN.
+    # Same as the display name: Hub repos and GGUF files use Kitsune-Tales-E4B-JP / -EN. W&B run names leave out
+    # the size, which the project name already carries (Kitsune-Tales-JP-sft in Kitsune-Tales-E4B; see naming.py).
     return model_name(lang)
 
 
