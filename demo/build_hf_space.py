@@ -39,7 +39,7 @@ PKG_FILES = [
 
 README = f"""---
 title: Kitsune Tales
-emoji: 🐉
+emoji: 🦊
 colorFrom: green
 colorTo: green
 sdk: gradio
