@@ -12,12 +12,12 @@
    "google/gemma-4-26B-A4B-it"
   ],
   "judge": "llm-jp/llm-jp-4-32b-a3b-thinking",
-  "wandb": "https://wandb.ai/whoashish115-base/kitsune-tales",
+  "wandb": "https://wandb.ai/whoashish115-base/Kitsune-Tales-E4B",
   "links": {
    "site": "https://kitsune-tales-qwen.vercel.app",
    "site_repo": "https://github.com/whoashish115/kitsune-tales-qwen-site",
    "github": "https://github.com/whoashish115/kitsune-tales-qwen",
-   "wandb": "https://wandb.ai/whoashish115-base/kitsune-tales",
+   "wandb": "https://wandb.ai/whoashish115-base/Kitsune-Tales-E4B",
    "collection": "https://huggingface.co/collections/whoashish115/kitsune-tales-6abd4e61de4896bb86692bc1",
    "space": "https://huggingface.co/spaces/whoashish115/Kitsune-Tales",
    "author": {

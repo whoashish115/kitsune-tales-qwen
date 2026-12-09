@@ -66,7 +66,7 @@ MODEL_NAME = model_name("ja")  # Kitsune-Tales-E4B-JP
 MODEL_SLUG = model_slug("ja")  # Kitsune-Tales-E4B-JP
 MODEL_NAME_EN = model_name("en")  # Kitsune-Tales-E4B-EN
 MODEL_SLUG_EN = model_slug("en")  # Kitsune-Tales-E4B-EN
-WANDB_PROJECT = "kitsune-tales"
+WANDB_PROJECT = "Kitsune-Tales-E4B"
 HF_NAMESPACE = "whoashish115"
 # Hub repos use the display casing (Moonfrost convention): Kitsune-Tales-E4B-JP, -LoRA, -GGUF.
 HF_MODEL_REPO = f"{HF_NAMESPACE}/{MODEL_NAME}"

@@ -57,7 +57,7 @@ light-novel fiction in English, with Japanese anime / light-novel themes**, from
 (revision `ee0ef6023621`), trained on filtered, cross-labeled synthetic data from two Apache-2.0 models. It is the
 English sibling of [`Kitsune-Tales-E4B-JP`](https://huggingface.co/whoashish115/Kitsune-Tales-E4B-JP) and was trained with the same recipe.
 
-[GitHub](https://github.com/whoashish115/kitsune-tales-qwen) · [W&B](https://wandb.ai/whoashish115-base/kitsune-tales) · [Space](https://huggingface.co/spaces/whoashish115/Kitsune-Tales) · [Dataset](https://huggingface.co/datasets/whoashish115/Kitsune-Tales-EN-Fantasy-SFT) · [GGUF](https://huggingface.co/whoashish115/Kitsune-Tales-E4B-EN-GGUF)
+[GitHub](https://github.com/whoashish115/kitsune-tales-qwen) · [W&B](https://wandb.ai/whoashish115-base/Kitsune-Tales-E4B) · [Space](https://huggingface.co/spaces/whoashish115/Kitsune-Tales) · [Dataset](https://huggingface.co/datasets/whoashish115/Kitsune-Tales-EN-Fantasy-SFT) · [GGUF](https://huggingface.co/whoashish115/Kitsune-Tales-E4B-EN-GGUF)
 
 ## Prompt format
 

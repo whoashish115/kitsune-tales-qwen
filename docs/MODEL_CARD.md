@@ -57,7 +57,7 @@ a title and a format (あらすじ / 短編 / 続き). It is a LoRA SFT fine-tun
 
 **Why SFT and not SFT + DPO.** A DPO stage on the model's own samples (1,709 rule and teacher-judged pairs) was trained and evaluated (`kitsune` in the tables below). The judge rated it level with SFT (net preference +0.00), and it followed length requests better. But its policy-violation rate on held-out disallowed requests was 20.7 %, against 5.2 % for SFT: the preference data had no refusal pairs. A release rule fixed before the judge results (D-029) therefore ships the SFT model.
 
-[GitHub](https://github.com/whoashish115/kitsune-tales-qwen) · [W&B](https://wandb.ai/whoashish115-base/kitsune-tales) · [Space](https://huggingface.co/spaces/whoashish115/Kitsune-Tales) · [Dataset](https://huggingface.co/datasets/whoashish115/Kitsune-Tales-JP-Fantasy-SFT) · [GGUF](https://huggingface.co/whoashish115/Kitsune-Tales-E4B-JP-GGUF)
+[GitHub](https://github.com/whoashish115/kitsune-tales-qwen) · [W&B](https://wandb.ai/whoashish115-base/Kitsune-Tales-E4B) · [Space](https://huggingface.co/spaces/whoashish115/Kitsune-Tales) · [Dataset](https://huggingface.co/datasets/whoashish115/Kitsune-Tales-JP-Fantasy-SFT) · [GGUF](https://huggingface.co/whoashish115/Kitsune-Tales-E4B-JP-GGUF)
 
 ## Prompt format
 

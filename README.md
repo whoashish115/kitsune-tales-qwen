@@ -9,11 +9,11 @@
 <a href="REPORT.md">Report</a> ·
 <a href="https://huggingface.co/collections/whoashish115/kitsune-tales-6abd4e61de4896bb86692bc1">Models and data</a> ·
 <a href="https://huggingface.co/spaces/whoashish115/Kitsune-Tales">Demo</a> ·
-<a href="https://wandb.ai/whoashish115-base/kitsune-tales">W&amp;B</a>
+<a href="https://wandb.ai/whoashish115-base/Kitsune-Tales-E4B">W&amp;B</a>
 </p>
 
 <p align="center">
-<a href="LICENSE"><img alt="license" src="https://img.shields.io/badge/license-Apache--2.0-0b7a62"></a>
+<a href="LICENSE"><img alt="license" src="https://img.shields.io/badge/license-Apache--2.0-0f766e"></a>
 <img alt="compute" src="https://img.shields.io/badge/compute-%2441.34-e8b10b">
 </p>
 
