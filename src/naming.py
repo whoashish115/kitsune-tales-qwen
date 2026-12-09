@@ -1,8 +1,7 @@
-"""Research-style names for runs and artifacts (D-015).
+"""Short W&B run names and tags.
 
-sft-Kitsune-Tales-E4B-JP-r32-lr2e-4-ep1-d100-s42
-dpo-Kitsune-Tales-E4B-JP-b0.1-lr2e-5-ep1-s42
-sft-Kitsune-Tales-E4B-EN-r32-lr2e-4-ep1-d100-s42
+jp-sft, en-sft, jp-dpo, en-dpo for the main runs; a setting that differs from the main run is added at the end
+(jp-sft-r16, jp-sft-d10). The full settings are in each run's config.
 """
 
 from __future__ import annotations
@@ -12,34 +11,20 @@ from typing import Any
 from kitsune import versions
 
 
-def _lr(x: float) -> str:
-    return f"{x:.0e}".replace("e-0", "e-").replace("e+0", "e")
-
-
 def run_name(stage: str, cfg: dict[str, Any]) -> str:
-    """Deterministic, human-readable W&B run name from the stage and the key hyperparameters."""
-    parts = [stage, versions.model_slug(cfg.get("lang", "ja"))]
-    if stage == "dpo":
-        parts += [
-            f"b{cfg.get('beta', 0.1)}",
-            f"lr{_lr(cfg.get('learning_rate', 2e-5))}",
-            f"ep{cfg.get('epochs', 1)}",
-        ]
-    else:
-        parts += [f"r{cfg['lora_r']}", f"lr{_lr(cfg['learning_rate'])}", f"ep{cfg.get('epochs', 1)}"]
+    """Language and stage, plus the LoRA rank, data share or seed when they differ from the main run."""
+    parts = [versions.LANG_SUFFIX[cfg.get("lang", "ja")].lower(), stage]
+    if stage != "dpo":
+        if cfg.get("lora_r", 32) != 32:
+            parts.append(f"r{cfg['lora_r']}")
         frac = cfg.get("data_fraction", 1.0)
-        parts.append(f"d{round(frac * 100)}")
-    parts.append(f"s{cfg.get('seed', 42)}")
+        if frac < 1.0:
+            parts.append(f"d{round(frac * 100)}")
+    if cfg.get("seed", 42) != 42:
+        parts.append(f"s{cfg['seed']}")
     return "-".join(parts)
 
 
 def run_tags(stage: str, cfg: dict[str, Any]) -> list[str]:
-    lang = cfg.get("lang", "ja")
-    return [
-        versions.MODEL_FAMILY.lower(),
-        stage,
-        cfg.get("wandb_group", stage),
-        f"lang-{versions.LANG_SUFFIX[lang]}",
-        "gemma-4-e4b",
-        "lora-bf16",
-    ]
+    """Two tags: language and stage."""
+    return [versions.LANG_SUFFIX[cfg.get("lang", "ja")].lower(), stage]
