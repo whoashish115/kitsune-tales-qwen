@@ -14,6 +14,7 @@ Environment: HF_TOKEN is needed only while the model repositories are private.
 from __future__ import annotations
 
 import json
+import math
 import os
 import tempfile
 import time
@@ -48,9 +49,17 @@ DEFAULTS = {
     "top_p": 0.95,
     "top_k": 50,
     "repetition_penalty": 1.05,
-    "max_new_tokens": 1200,
     "seed": -1,
 }
+# Token limit per format: 99.9 % of the held-out evaluation stories are shorter.
+MAX_NEW = {
+    "jp": {"あらすじ": 640, "続き": 704, "短編": 1280},
+    "en": {"あらすじ": 640, "続き": 1248, "短編": 1600},
+}
+# GPU time to reserve. The models write 16 to 19 tokens per second on ZeroGPU; a reservation that is too long uses up
+# a visitor's daily quota, one that is too short cuts the story off.
+START_SECONDS = 10
+TOKENS_PER_SECOND = 15
 SITE = "https://kitsune-tales-qwen.vercel.app"
 GITHUB = "https://github.com/whoashish115/kitsune-tales-qwen"
 COLAB = "https://colab.research.google.com/github/whoashish115/kitsune-tales-qwen/blob/main/notebooks/playground.ipynb"
@@ -159,7 +168,14 @@ def verdict(lang: str, fmt: str, text: str) -> str:
 # --------------------------------------------------------------------------------------------- generation
 
 
-@spaces.GPU(duration=120)
+def gpu_seconds(
+    lang: str, prompt: str, temperature: float, top_p: float, top_k: int, rep: float, max_new: int, seed: int
+) -> int:
+    """GPU seconds to reserve for one story (same arguments as _generate)."""
+    return START_SECONDS + math.ceil(int(max_new) / TOKENS_PER_SECOND)
+
+
+@spaces.GPU(duration=gpu_seconds)
 def _generate(
     lang: str, prompt: str, temperature: float, top_p: float, top_k: int, rep: float, max_new: int, seed: int
 ):  # type: ignore[no-untyped-def]
@@ -182,7 +198,14 @@ def _generate(
         repetition_penalty=float(rep),
     )
     Thread(target=model.generate, kwargs=kwargs).start()
-    yield from streamer
+    chunk, sent = "", time.time()
+    for piece in streamer:  # send a few updates per second instead of one per token
+        chunk += piece
+        if time.time() - sent > 0.25:
+            yield chunk
+            chunk, sent = "", time.time()
+    if chunk:
+        yield chunk
 
 
 def write(
@@ -419,10 +442,13 @@ def build() -> gr.Blocks:
                             1.0, 1.5, DEFAULTS["repetition_penalty"], step=0.01, label="Repetition penalty"
                         )
                         max_new = gr.Slider(
-                            128, 2400, DEFAULTS["max_new_tokens"], step=32, label="Max new tokens"
+                            128, 1600, MAX_NEW["jp"]["あらすじ"], step=32, label="Max new tokens"
                         )
                         seed = gr.Number(DEFAULTS["seed"], precision=0, label="Seed (-1 = random)")
-                        gr.Markdown("Defaults are the evaluation settings behind every reported number.")
+                        gr.Markdown(
+                            "Sampling defaults are the evaluation settings behind every reported number. "
+                            "The token limit follows the format."
+                        )
                     with gr.Row():
                         go = gr.Button("Write", variant="primary")
                         stop = gr.Button("Stop", variant="stop")
@@ -439,11 +465,11 @@ def build() -> gr.Blocks:
             run = go.click(write, inputs, [out, stats, prompt, dl])
             stop.click(None, cancels=[run])
 
-            def on_fmt(lang_v: str, f: str) -> str:
+            def on_fmt(lang_v: str, f: str) -> tuple[str, int]:
                 lo, hi, unit = band(lang_v, f)
-                return f"Target length: {lo:,} to {hi:,} {unit}"
+                return f"Target length: {lo:,} to {hi:,} {unit}", MAX_NEW[lang_v][f]
 
-            fmt.change(on_fmt, [lang, fmt], target)
+            fmt.change(on_fmt, [lang, fmt], [target, max_new])
 
             def on_random(lang_v: str):  # type: ignore[no-untyped-def]
                 import random
@@ -533,6 +559,7 @@ EN −0.03 net preference; both 95 % CIs include 0). Full results in the [site](
                 "追放された剣士は二度目の人生で最強になる" if jp else "A Kicked-Out Summoner Wants a Quiet Life in the Frontier",
                 gr.update(choices=[((f"{k} {en.FORMAT_NAME_EN[k]}" if jp else en.FORMAT_NAME_EN[k]), k) for k in FORMATS], value="あらすじ"),
                 f"Target length: {lo:,} to {hi:,} {unit}",
+                MAX_NEW[lang_v]["あらすじ"],
                 "",
                 gr.update(choices=[("All genres", "")] + [(genre_label(lang_v, g), g) for g in GENRES], value=""),
                 gr.update(choices=[("All formats", "")] + [(fmt_label(lang_v, k), k) for k in FORMATS], value=""),
@@ -540,7 +567,9 @@ EN −0.03 net preference; both 95 % CIs include 0). Full results in the [site](
                 gr.update(choices=ch, value=ch[0][1]),
             )  # fmt: skip
 
-        model.change(switch, model, [lang, genres, title, fmt, target, passage, f_genre, f_fmt, f_q, pick])
+        model.change(
+            switch, model, [lang, genres, title, fmt, target, max_new, passage, f_genre, f_fmt, f_q, pick]
+        )
     return demo
 
 
